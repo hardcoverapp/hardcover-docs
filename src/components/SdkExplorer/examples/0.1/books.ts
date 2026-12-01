@@ -42,7 +42,7 @@ export async function trendingAndBatches(hc: HardcoverClient) {
   if (trending.hasMore) console.log("more trending books on the next page");
 
   // Many books at once, returned in the order you asked for.
-  const books = await hc.books.getMany(trending.items.map((b) => b.id).reverse());
+  const { items: books } = await hc.books.getMany(trending.items.map((b) => b.id).reverse());
   console.log(books.map((b) => b.title));
 }
 

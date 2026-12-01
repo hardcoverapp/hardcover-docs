@@ -43,6 +43,20 @@ A series by its slug, or null.
 
 <SdkExplorer method="series.getBySlug" version="0.1" compact />
 
+## getMany
+
+`hc.series.getMany(ids)`
+
+Series in the order you list their ids (items), and the ids with no series (missing). One request per 100 ids.
+
+**Scopes:** <ScopePill scope="read:catalog" />
+
+| Parameter | Type | Required | Notes |
+|---|---|---|---|
+| `ids` | number[] | yes | Series ids, one per line |
+
+<SdkExplorer method="series.getMany" version="0.1" compact />
+
 ## books
 
 `hc.series.books(seriesId, options?)`

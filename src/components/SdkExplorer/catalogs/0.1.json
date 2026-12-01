@@ -2362,13 +2362,13 @@
         },
         {
           "name": "getMany",
-          "summary": "Books in the order you list their ids; ids that don't exist are skipped.",
+          "summary": "Books in the order you list their ids (items), and the ids with no book (missing). One request per 1,000 ids.",
           "scopes": [
             "read:catalog"
           ],
           "writes": false,
           "destructive": false,
-          "returns": "BookSummary[]",
+          "returns": "Found<BookSummary>",
           "params": [
             {
               "name": "ids",
@@ -2709,6 +2709,29 @@
           ]
         },
         {
+          "name": "getMany",
+          "summary": "Authors in the order you list their ids (items), and the ids with no author (missing). One request per 100 ids.",
+          "scopes": [
+            "read:catalog"
+          ],
+          "writes": false,
+          "destructive": false,
+          "returns": "Found<Author>",
+          "params": [
+            {
+              "name": "ids",
+              "kind": "lines",
+              "label": "Author ids, one per line",
+              "itemKind": "number",
+              "required": true,
+              "example": [
+                232665,
+                204214
+              ]
+            }
+          ]
+        },
+        {
           "name": "books",
           "summary": "Books the author has a credit on, most readers first. Each book appears once.",
           "scopes": [
@@ -2810,6 +2833,29 @@
               "label": "Slug",
               "required": true,
               "example": "red-rising-saga"
+            }
+          ]
+        },
+        {
+          "name": "getMany",
+          "summary": "Series in the order you list their ids (items), and the ids with no series (missing). One request per 100 ids.",
+          "scopes": [
+            "read:catalog"
+          ],
+          "writes": false,
+          "destructive": false,
+          "returns": "Found<Series>",
+          "params": [
+            {
+              "name": "ids",
+              "kind": "lines",
+              "label": "Series ids, one per line",
+              "itemKind": "number",
+              "required": true,
+              "example": [
+                1033,
+                1053
+              ]
             }
           ]
         },

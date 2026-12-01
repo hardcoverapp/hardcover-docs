@@ -25,7 +25,10 @@
       { "file": "books", "fn": "newReleases", "title": "New releases" },
       { "file": "social", "fn": "friendsWhoReadIt", "title": "Friends who read it" }
     ],
-    "authors": [{ "file": "catalog", "fn": "authorPage", "title": "An author's page" }],
+    "authors": [
+      { "file": "catalog", "fn": "authorPage", "title": "An author's page" },
+      { "file": "catalog", "fn": "authorsInAList", "title": "The authors in a list" }
+    ],
     "series": [{ "file": "catalog", "fn": "readingOrder", "title": "A series in reading order" }],
     "journal": [
       { "file": "journal", "fn": "notesAndQuotes", "title": "Notes and quotes" },

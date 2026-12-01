@@ -47,7 +47,7 @@ A book by its slug, or null.
 
 `hc.books.getMany(ids)`
 
-Books in the order you list their ids; ids that don't exist are skipped.
+Books in the order you list their ids (items), and the ids with no book (missing). One request per 1,000 ids.
 
 **Scopes:** <ScopePill scope="read:catalog" />
 
