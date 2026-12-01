@@ -55,6 +55,11 @@ may rename or remove things; each one is listed here with what to change.
   percent along with the page or second it converts to, so the server keeps
   it as typed. Before, a 1% step on a short book could round to the same page
   and not change anything.
+- **A percent under 100 never finishes a book.** On a book under 100 pages,
+  `reads.setProgress({ percent: 99 })` rounded up to the last page, which
+  marked the book Read. It now stops one page (or second) short, like the
+  site. Some percents were also a page high, such as 7% of 100 pages saving
+  page 8.
 
 ## 0.1.1 - 2026-10-29
 
