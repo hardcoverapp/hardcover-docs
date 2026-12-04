@@ -43,6 +43,20 @@ An author by their slug, or null.
 
 <SdkExplorer method="authors.getBySlug" version="0.1" compact />
 
+## getMany
+
+`hc.authors.getMany(ids)`
+
+Authors in the order you list their ids (items), and the ids with no author (missing). One request per 100 ids.
+
+**Scopes:** <ScopePill scope="read:catalog" />
+
+| Parameter | Type | Required | Notes |
+|---|---|---|---|
+| `ids` | number[] | yes | Author ids, one per line |
+
+<SdkExplorer method="authors.getMany" version="0.1" compact />
+
 ## books
 
 `hc.authors.books(authorId, options?)`
@@ -81,3 +95,7 @@ From the SDK's own examples, which it type-checks on every change.
 ### An author's page
 
 <SdkExample version="0.1" file="catalog" fn="authorPage" />
+
+### The authors in a list
+
+<SdkExample version="0.1" file="catalog" fn="authorsInAList" />

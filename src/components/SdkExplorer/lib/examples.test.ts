@@ -42,7 +42,7 @@ describe("example code", () => {
   it("reads a file's summary and functions", () => {
     const file = exampleFile("0.1", "catalog");
     expect(file.summary).toMatch(/^Authors, series/);
-    expect(file.functions).toEqual(["authorPage", "readingOrder", "importFromGoodreads", "editionById"]);
+    expect(file.functions).toEqual(["authorPage", "authorsInAList", "readingOrder", "importFromGoodreads", "editionById"]);
   });
 });
 

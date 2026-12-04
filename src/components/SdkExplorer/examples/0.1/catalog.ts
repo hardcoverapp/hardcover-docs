@@ -19,6 +19,23 @@ export async function authorPage(hc: HardcoverClient) {
   console.log(series.map((s) => s.name));
 }
 
+export async function authorsInAList(hc: HardcoverClient, listId: number) {
+  // Each step needs the one before it, so each is awaited in turn.
+  const list = await hc.lists.get(listId, { limit: 100 });
+  if (!list) return;
+
+  const { items: books } = await hc.books.getMany(list.listBooks.map((entry) => entry.bookId));
+
+  // A book's credits name its authors; getMany adds their details, such as a bio.
+  const credits = books.flatMap((book) => book.cachedContributors.map((credit) => credit.author?.id));
+  const authorIds = [...new Set(credits.filter((id) => id !== undefined))];
+
+  const { items: authors, missing } = await hc.authors.getMany(authorIds);
+  if (missing.length) console.log("no longer on Hardcover:", missing);
+
+  for (const author of authors) console.log(author.name, author.bio);
+}
+
 export async function readingOrder(hc: HardcoverClient) {
   const series = await hc.series.getBySlug("red-rising-saga");
   if (!series) return;
