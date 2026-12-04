@@ -23,7 +23,7 @@ may rename or remove things; each one is listed here with what to change.
 
   ```ts
   const books = await hc.books.getMany(ids); // before
-  const \{ items: books \} = await hc.books.getMany(ids); // now
+  const { items: books } = await hc.books.getMany(ids); // now
   ```
 
   We try to keep breaking changes to minor versions (0.2.0). This one comes
