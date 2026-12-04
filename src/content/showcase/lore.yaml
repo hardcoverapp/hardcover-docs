@@ -1,0 +1,91 @@
+name: "Lore"
+slug: "lore"
+summary: "A book club that runs itself: read EPUBs with friends, race to the end, synced to Hardcover"
+description: |
+  **You're on chapter 9. Your phone buzzes: "Emma passed you."**
+
+  That's Lore: a book club with no meetings to schedule and no "where is everyone up to?" in the group chat. Read the same book as your friends and Lore keeps everyone's place on one line. You find out the moment someone pulls ahead, and every page you read also goes to your Hardcover profile.
+
+  Reading with friends:
+  - Send an invite link. One tap and you're connected both ways. There's no Lore account and no server: it runs over iCloud
+  - Reading Together lists every book you share, with everyone's place on one line and where you stand: "3rd of 5 · Emma 7% ahead"
+  - Get a nudge when it matters: a friend passes you, reaches halfway or finishes, at most once a day for each friend and book
+  - See who's reading right now: a green dot shows on their face, and their faces sit on the covers of books they're reading
+  - Race on time read this week, books this year and streaks, never on reading speed
+  - Cheer with one tap: 👏 🔥 🎉 ❤️ 📚. There's no chat, so there's nothing to moderate
+  - Spoiler-safe by design: friends see how far you are, never what's happening. A chapter's title never leaves your phone
+  - Hide any book from friends
+
+  Your Hardcover, kept up for you:
+  - Sign in with Hardcover, with no API token to paste, or create an account without leaving the app
+  - Open a book and it's Currently Reading; close it and your page is saved
+  - On the last page, hold Finished and slide across the stars. It's marked Read with your rating, and you can add a review with spoilers hidden
+  - Want to Read stays in step both ways. Books are matched by ISBN, then by title and author
+  - Book pages, whole series in order and recommendations are built from Hardcover and your own ratings
+
+  Also in Lore:
+  - Words: hold any word for its definition, save it, and review it later with spaced repetition. Each card uses the sentence you found the word in
+  - The Muse: ask about the book you're reading, on device with Apple Intelligence. It only knows the pages you've read, so it never spoils
+  - The Story So Far: a recap of what you've read when you come back to a book
+  - Pacer: a guide that moves down the page to help you read faster
+  - Daily goals and streaks, a real page curl, and iPad and iPhone Duo spreads
+
+  Lore stays inside Hardcover's API limits and only shows your own Hardcover data, never other readers' reviews. It's free and in public beta on TestFlight, and it needs iOS 27 or later.
+
+author:
+  name: "Soham Harnale"
+  github: "SohamHarnale"
+  hardcover: "ApexMarauder"
+
+links:
+  - label: "Website"
+    url: "https://lorereader.app"
+    type: "website"
+  - label: "TestFlight Beta"
+    url: "https://testflight.apple.com/join/EKyAvH5B"
+    type: "store"
+
+categories:
+  - "Mobile App"
+  - "Integration"
+
+platforms:
+  - "ios"
+  - "ipados"
+
+formats:
+  - "ebook"
+
+features:
+  - "progress-sync"
+  - "two-way-sync"
+  - "reviews"
+  - "recommendations"
+  - "discovery"
+  - "metadata"
+
+connects:
+  - "api"
+  - "oauth"
+
+screenshots:
+  - src: "/showcase/lore/01-friends.webp"
+    alt: "Race friends through a book: Emma is reading Project Hail Mary now, with every friend's place on one line"
+  - src: "/showcase/lore/02-discover.webp"
+    alt: "Find your next book: what's trending on Hardcover this week, in Lore's Search"
+  - src: "/showcase/lore/03-series.webp"
+    alt: "Finish every series: the whole series from Hardcover in order, with the books you don't have yet greyed out"
+  - src: "/showcase/lore/04-muse.webp"
+    alt: "Ask your book, no spoilers: the Muse answers from only the pages you've read"
+
+tags:
+  - "swift"
+  - "swiftui"
+  - "readium"
+  - "epub"
+  - "pdf"
+
+dateAdded: 2026-12-04
+dateUpdated: 2026-12-04
+
+featured: false
