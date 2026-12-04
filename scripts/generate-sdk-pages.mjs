@@ -166,6 +166,7 @@ function resourcePage(version, resource) {
 }
 
 // The changelog page, from CHANGELOG.md. Its own title becomes the page title.
+// A code block can be indented, inside a list item, and stays as written.
 function writeChangelog() {
   const source = readFileSync("src/components/SdkExplorer/CHANGELOG.md", "utf8");
   let fenced = false;
@@ -174,8 +175,9 @@ function writeChangelog() {
     .replace(/^# .*\n+/, "")
     .split("\n")
     .map((line) => {
-      if (line.startsWith("```")) fenced = !fenced;
-      return fenced || line.startsWith("```") ? line : text(line);
+      const fence = line.trimStart().startsWith("```");
+      if (fence) fenced = !fenced;
+      return fenced || fence ? line : text(line);
     })
     .join("\n");
 
