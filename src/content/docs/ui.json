@@ -221,8 +221,8 @@
       "tagline": "Apps, scripts, and tools the community has built on the API.",
       "stats": {
         "projects": "projects",
-        "categories": "categories",
-        "githubStars": "GitHub stars"
+        "recent": "new in 90 days",
+        "platforms": "platforms"
       },
       "rules": {
         "badge": "Featured",

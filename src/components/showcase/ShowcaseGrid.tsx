@@ -48,10 +48,13 @@ export function ShowcaseGrid({ projects }: ShowcaseGridProps) {
 
   const ossCount = useMemo(() => projects.filter(isOpenSource).length, [projects]);
   const closedCount = projects.length - ossCount;
-  const totalStars = useMemo(
-    () => projects.reduce((sum, p) => sum + (p.stats?.githubStars ?? 0), 0),
-    [projects]
-  );
+  // Star totals were mostly one big project and authors map ~1:1 to projects,
+  // so the hero shows momentum and reach instead.
+  const recentCount = useMemo(() => {
+    const cutoff = Date.now() - 90 * 86400000;
+    return projects.filter((p) => new Date(p.dateAdded).getTime() >= cutoff).length;
+  }, [projects]);
+  const platformCount = useMemo(() => new Set(projects.flatMap((p) => p.platforms)).size, [projects]);
 
   const match = (p: ShowcaseProject) => {
     if (source === 'Open source' && !isOpenSource(p)) return false;
@@ -135,8 +138,8 @@ export function ShowcaseGrid({ projects }: ShowcaseGridProps) {
 
   const stats: [string, string][] = [
     [projects.length.toString(), t('ui.showcase.stats.projects')],
-    [availableCategories.length.toString(), t('ui.showcase.stats.categories')],
-    ...(totalStars > 0 ? ([[`★ ${totalStars.toLocaleString()}`, t('ui.showcase.stats.githubStars')]] as [string, string][]) : []),
+    [recentCount.toString(), t('ui.showcase.stats.recent')],
+    [platformCount.toString(), t('ui.showcase.stats.platforms')],
   ];
 
   return (
