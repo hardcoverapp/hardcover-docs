@@ -4,8 +4,72 @@
 
 /* Splash pages (home, showcase) provide their own custom hero, so hide
    Starlight's default page title to avoid a duplicate headline. */
-:root:not([data-has-sidebar]) h1#_top {
+:root:not([data-has-sidebar]) .content-panel:has(h1#_top) {
     display: none;
+}
+:root:not([data-has-sidebar]) .content-panel:has(h1#_top) + .content-panel {
+    border-top: 0;
+}
+
+/* Wider column for splash pages on large monitors. Capped so ultrawides don't
+   stretch it; prose inside keeps its own max-widths. */
+@media (min-width: 96rem) {
+    :root:not([data-has-sidebar]) {
+        --sl-content-width: 80rem;
+    }
+}
+
+/* On splash pages the header's contents line up with the centred content
+   column (sl-container is centred at --sl-content-width), while its background
+   still runs full width. */
+@media (min-width: 50rem) {
+    :root:not([data-has-sidebar]) header.header {
+        padding-inline: max(var(--sl-nav-pad-x), (100vw - var(--sl-content-width)) / 2);
+    }
+}
+
+/* Starlight pins the nav to the left edge and centres only the text, so on
+   wide screens the text drifts away from the nav and the TOC drifts right.
+   Instead, keep nav, text and TOC together as one block and centre that,
+   splitting the spare width into equal gutters on both sides. */
+@media (min-width: 72rem) {
+    :root[data-has-sidebar] {
+        --hc-docs-gutter: max(
+            0px,
+            (100vw - var(--sl-sidebar-width) - var(--sl-content-width) - 2 * var(--sl-content-pad-x)) / 2
+        );
+        --sl-content-inline-start: calc(var(--sl-sidebar-width) + var(--hc-docs-gutter));
+    }
+    :root[data-has-sidebar][data-has-toc] {
+        --hc-docs-gutter: max(
+            0px,
+            (100vw - 2 * var(--sl-sidebar-width) - var(--sl-content-width) - 2 * var(--sl-content-pad-x)) / 2
+        );
+    }
+    [data-has-sidebar] .sidebar-pane {
+        inset-inline-start: var(--hc-docs-gutter);
+    }
+    /* The header bar keeps its full-width background, but its contents line up
+       with the centred block. Inside the header the gutter is already taken by
+       the padding, so its grid measures from the sidebar alone. */
+    :root[data-has-sidebar] header.header {
+        padding-inline: calc(var(--sl-nav-pad-x) + var(--hc-docs-gutter));
+    }
+    :root[data-has-sidebar] header.header > .header {
+        --sl-content-inline-start: var(--sl-sidebar-width);
+    }
+    [data-has-sidebar] .main-pane {
+        --sl-content-margin-inline: 0 auto;
+    }
+    [data-has-sidebar][data-has-toc] .main-pane {
+        width: min(
+            calc(100% - var(--sl-sidebar-width)),
+            calc(var(--sl-content-width) + 2 * var(--sl-content-pad-x))
+        );
+    }
+    [data-has-sidebar][data-has-toc] .right-sidebar-container {
+        width: var(--sl-sidebar-width);
+    }
 }
 
 /* ── Sub-headings h3–h6: sans, semibold, tight (h1/h2 serif live in
