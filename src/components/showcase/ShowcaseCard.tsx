@@ -1,50 +1,29 @@
-import { useTranslation as t } from '@/lib/utils';
-import type { ShowcaseProject } from './types';
+import { getCategoryIcon, hueFromName, useTranslation as t, useTokenTranslation as tt } from '@/lib/utils';
+import { formatPickMonth, isOpenSource } from '@/lib/showcase';
+import type { ShowcasePick, ShowcaseProject } from './types';
 
 interface ShowcaseCardProps {
   project: ShowcaseProject;
-  onClick: () => void;
+  /** The project's newest staff pick. */
+  pick?: ShowcasePick;
+  /** Whether `pick` is from the current pick month: a solid badge rather than a quiet one. */
+  currentPick?: boolean;
+  /** Opens the project in place (the grid's modal). */
+  onClick?: () => void;
+  /** Makes the card a plain link instead, for pages that render it without hydrating. */
+  href?: string;
 }
 
-/** A project is treated as open source if it links to a GitHub repo. */
-export function isOpenSource(project: ShowcaseProject): boolean {
-  return !!project.links?.some((l) => l.type === 'github');
-}
-
-/** Deterministic avatar hue from the project name. */
-export function hueFromName(name: string): number {
-  let h = 0;
-  for (let i = 0; i < name.length; i++) h = (h * 31 + name.charCodeAt(i)) % 360;
-  return h;
-}
-
-export function getCategoryIcon(category: string): string {
-  const icons: Record<string, string> = {
-    'Browser Extension': '🧩',
-    'Mobile App': '📱',
-    'Web App': '🌐',
-    'CLI Tool': '⌨️',
-    'E-ink Display': '📊',
-    'Home Automation': '🏠',
-    'Desktop App': '💻',
-    Widget: '📊',
-    Integration: '🔗',
-    Automation: '⚡',
-    Other: '📦',
-  };
-  return icons[category] || '📦';
-}
-
-export function ShowcaseCard({ project, onClick }: ShowcaseCardProps) {
+export function ShowcaseCard({ project, pick, currentPick = false, onClick, href }: ShowcaseCardProps) {
   const hasScreenshots = project.screenshots && project.screenshots.length > 0;
   const oss = isOpenSource(project);
   const stars = project.stats?.githubStars;
 
-  return (
-    <div
-      onClick={onClick}
-      className="group flex cursor-pointer flex-col overflow-hidden rounded-[0.875rem] border border-border bg-card shadow-hc transition-[transform,box-shadow] duration-150 hover:-translate-y-[0.1875rem] hover:shadow-hc-lg"
-    >
+  const className =
+    'group flex cursor-pointer flex-col overflow-hidden rounded-[0.875rem] border border-border bg-card text-inherit no-underline shadow-hc transition-[transform,box-shadow] duration-150 hover:-translate-y-[0.1875rem] hover:shadow-hc-lg';
+
+  const content = (
+    <>
       {/* Preview */}
       <div className="relative flex aspect-[16/10] flex-shrink-0 items-center justify-center overflow-hidden border-b border-border bg-muted">
         {hasScreenshots ? (
@@ -65,10 +44,26 @@ export function ShowcaseCard({ project, onClick }: ShowcaseCardProps) {
             {t('ui.showcase.card.featured')}
           </span>
         )}
+        {pick && !project.featured && (
+          <span
+            className={
+              currentPick
+                ? 'absolute right-2.5 top-2.5 inline-flex items-center gap-1 rounded-md bg-primary px-2 py-[0.1875rem] text-[0.6562rem] font-semibold uppercase tracking-[0.06em] text-[var(--hc-indigo-ink)]'
+                : 'absolute right-2.5 top-2.5 inline-flex items-center gap-1 rounded-md border border-indigo-line bg-card/95 px-2 py-[0.1875rem] text-[0.6562rem] font-semibold uppercase tracking-[0.06em] text-primary backdrop-blur-sm'
+            }
+          >
+            <svg width="11" height="11" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+              <path d="M8 0c.4 3.6 1.4 4.6 5 5-3.6.4-4.6 1.4-5 5-.4-3.6-1.4-4.6-5-5 3.6-.4 4.6-1.4 5-5z" />
+            </svg>
+            {currentPick
+              ? `${t('ui.showcase.card.staffPick')} · ${formatPickMonth(pick.month, 'short')}`
+              : tt('ui.showcase.card.pickedIn', 'en', { month: () => formatPickMonth(pick.month, 'short') })}
+          </span>
+        )}
       </div>
 
       {/* Body */}
-      <div className="flex flex-1 flex-col gap-2.5 p-[1.125rem]">
+      <div className="flex flex-1 flex-col gap-3 px-[1.125rem] py-5">
         <div className="flex items-start justify-between gap-2.5">
           <div className="font-serif text-[1.3125rem] leading-[1.05] text-foreground">{project.name}</div>
           {oss ? (
@@ -99,21 +94,21 @@ export function ShowcaseCard({ project, onClick }: ShowcaseCardProps) {
           {project.summary}
         </p>
 
-        <div className="flex items-center justify-between gap-2 border-t border-border pt-2.5">
-          <div className="flex items-center gap-1.5">
+        <div className="mt-1 flex items-center justify-between gap-2 border-t border-border pt-3.5">
+          <div className="flex min-w-0 items-center gap-1.5">
             <span
               className="grid h-5 w-5 flex-shrink-0 place-items-center rounded-full text-[0.625rem] font-semibold text-white"
               style={{ background: `oklch(0.62 0.13 ${hueFromName(project.name)})` }}
             >
               {project.name.charAt(0).toUpperCase()}
             </span>
-            <span className="text-[0.7812rem] text-muted-foreground">{project.author.name}</span>
+            <span className="truncate text-[0.7812rem] text-muted-foreground">{project.author.name}</span>
           </div>
-          <div className="flex gap-1.5">
+          <div className="flex flex-shrink-0 gap-1.5">
             {project.categories.slice(0, 2).map((category) => (
               <span
                 key={category}
-                className="rounded-md border border-border bg-muted px-2 py-[0.1875rem] text-[0.6875rem] font-medium text-[var(--hc-ink-2)]"
+                className="whitespace-nowrap rounded-md border border-border bg-muted px-2 py-[0.1875rem] text-[0.6875rem] font-medium text-[var(--hc-ink-2)]"
               >
                 {category}
               </span>
@@ -121,6 +116,12 @@ export function ShowcaseCard({ project, onClick }: ShowcaseCardProps) {
           </div>
         </div>
       </div>
-    </div>
+    </>
+  );
+
+  return href ? (
+    <a href={href} className={className}>{content}</a>
+  ) : (
+    <div onClick={onClick} className={className}>{content}</div>
   );
 }

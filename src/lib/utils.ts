@@ -179,4 +179,26 @@ export const removePreference = (key: string) => {
     }
 }
 
+/** Deterministic avatar hue from a name, so it's stable across builds. */
+export function hueFromName(name: string): number {
+    let h = 0;
+    for (let i = 0; i < name.length; i++) h = (h * 31 + name.charCodeAt(i)) % 360;
+    return h;
+}
 
+export function getCategoryIcon(category: string): string {
+    const icons: Record<string, string> = {
+        'Browser Extension': '🧩',
+        'Mobile App': '📱',
+        'Web App': '🌐',
+        'CLI Tool': '⌨️',
+        'E-ink Display': '📊',
+        'Home Automation': '🏠',
+        'Desktop App': '💻',
+        Widget: '📊',
+        Integration: '🔗',
+        Automation: '⚡',
+        Other: '📦',
+    };
+    return icons[category] || '📦';
+}

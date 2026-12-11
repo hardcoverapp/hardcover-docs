@@ -43,7 +43,7 @@ export function ShowcaseModal({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent
         showClose={false}
-        className="flex max-h-[90vh] w-full max-w-[45rem] flex-col gap-0 overflow-hidden rounded-[1.125rem] border border-border bg-[var(--hc-paper)] p-0 shadow-[0_32px_80px_-24px_rgba(0,0,0,0.5),0_12px_30px_-12px_rgba(0,0,0,0.3)]"
+        className="@container flex max-h-[90vh] w-full max-w-[60rem] flex-col gap-0 overflow-hidden rounded-[1.125rem] border border-border bg-[var(--hc-paper)] p-0 shadow-[0_32px_80px_-24px_rgba(0,0,0,0.5),0_12px_30px_-12px_rgba(0,0,0,0.3)]"
       >
         <ProjectDetail
           project={project}

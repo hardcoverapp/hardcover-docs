@@ -155,3 +155,27 @@ const FACET_LABELS: Record<string, string> = {
 export function facetLabel(value: string): string {
   return FACET_LABELS[value] ?? humanize(value);
 }
+
+/**
+ * The month of the current staff pick: the newest month anything was picked, not
+ * the calendar month. There's at most one pick a month, with gaps between, so the
+ * latest pick stays up until the next one replaces it.
+ */
+export function currentPickMonth(projects: ShowcaseProject[]): string | null {
+  return projects.flatMap((p) => p.picks.map((pick) => pick.month)).sort().at(-1) ?? null;
+}
+
+/** A project's picks, newest month first. */
+export function picksNewestFirst(project: ShowcaseProject): ShowcasePick[] {
+  return [...project.picks].sort((a, b) => b.month.localeCompare(a.month));
+}
+
+/** "December 2026" (long) or "Dec 2026" (short) from a YYYY-MM pick month. */
+export function formatPickMonth(month: string, style: 'long' | 'short' = 'long'): string {
+  const [year, monthIndex] = month.split('-').map(Number);
+  return new Date(Date.UTC(year, monthIndex - 1)).toLocaleDateString('en-US', {
+    month: style,
+    year: 'numeric',
+    timeZone: 'UTC',
+  });
+}
