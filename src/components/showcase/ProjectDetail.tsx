@@ -1,8 +1,10 @@
 import * as React from 'react';
 import { Dialog, DialogContent } from '@/components/ui/dialog';
-import { getCategoryIcon, hueFromName, isOpenSource } from './ShowcaseCard';
-import { facetLabel, getLastActivity, isRepoActive, resolveProjectLinks } from '@/lib/showcase';
-import { useTranslation as t } from '@/lib/utils';
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
+import { facetLabel, formatPickMonth, getLastActivity, isOpenSource, isRepoActive, linkNeedsLabel, picksNewestFirst, resolveProjectLinks } from '@/lib/showcase';
+import { URLS } from '@/Consts';
+import { getCategoryIcon, hueFromName, useTranslation as t } from '@/lib/utils';
+import { LinkIcon } from './LinkIcon';
 import type { ShowcaseProject } from './types';
 
 /**
@@ -50,7 +52,7 @@ export function ArrowIcon({ size = 14 }: { size?: number }) {
   );
 }
 
-/** UPPERCASE section label shared by Categories / Tags. */
+/** UPPERCASE label used by the side facts and the main column's sections. */
 function SectionLabel({ children }: { children: React.ReactNode }) {
   return (
     <div className="mb-2.5 text-[0.6875rem] font-semibold uppercase tracking-[0.08em] text-[var(--hc-ink-3)]">
@@ -59,41 +61,34 @@ function SectionLabel({ children }: { children: React.ReactNode }) {
   );
 }
 
-function ChipSection({ label, chips, display, onClick }: {
-  label: string;
+function Chips({ chips, display, onClick }: {
   chips: string[];
   display: (chip: string) => string;
   onClick?: (chip: string) => void;
 }) {
-  if (chips.length === 0) return null;
   return (
-    <div className="mt-[1.125rem]">
-      <SectionLabel>{label}</SectionLabel>
-      <div className="flex flex-wrap gap-1.5">
-        {chips.map((chip) => (
-          <button
-            key={chip}
-            onClick={() => onClick?.(chip)}
-            className={`rounded-full border border-border bg-muted px-[0.5625rem] py-[0.1875rem] text-[0.75rem] text-[var(--hc-ink-3)] transition-colors ${
-              onClick ? 'cursor-pointer hover:border-indigo-line hover:text-primary' : ''
-            }`}
-          >
-            {display(chip)}
-          </button>
-        ))}
-      </div>
+    <div className="flex flex-wrap gap-2">
+      {chips.map((chip) => (
+        <button
+          key={chip}
+          onClick={() => onClick?.(chip)}
+          className={`rounded-full border border-border bg-muted px-[0.5625rem] py-[0.1875rem] text-[0.75rem] text-[var(--hc-ink-2)] transition-colors ${
+            onClick ? 'cursor-pointer hover:border-indigo-line hover:text-primary' : 'cursor-default'
+          }`}
+        >
+          {display(chip)}
+        </button>
+      ))}
     </div>
   );
 }
 
-/** A label/value row in the meta table (Source, Created by, …). */
-function MetaRow({ label, children }: { label: string; children: React.ReactNode }) {
+/** One labelled entry in the "At a glance" column. */
+function Fact({ label, children }: { label: string; children: React.ReactNode }) {
   return (
-    <div className="flex items-baseline gap-3 border-t border-border py-[0.6875rem]">
-      <span className="flex-[0_0_7.375rem] text-[0.6875rem] font-semibold uppercase tracking-[0.08em] text-[var(--hc-ink-3)]">
-        {label}
-      </span>
-      <div className="flex-1 text-[0.8438rem] text-foreground">{children}</div>
+    <div className="border-t border-border py-4 first:border-t-0 first:pt-0">
+      <SectionLabel>{label}</SectionLabel>
+      <div className="text-[0.8438rem] text-foreground">{children}</div>
     </div>
   );
 }
@@ -119,6 +114,7 @@ export function ProjectDetail({
   const stars = project.stats?.githubStars;
   const byHandle = project.author.github ? `@${project.author.github}` : project.author.name;
   const screenshots = project.screenshots ?? [];
+  const picks = picksNewestFirst(project);
   const hasScreenshots = screenshots.length > 0;
 
   const { oss, primaryLink, secondaryLinks, domain } = resolveProjectLinks(project);
@@ -140,9 +136,17 @@ export function ProjectDetail({
   return (
     <>
       {/* Header */}
-      <div className="flex flex-row items-start justify-between gap-4 border-b border-border p-[1.375rem_1.625rem_1.125rem] text-left">
-        <div className="flex min-w-0 flex-col gap-2.5">
-          <div className="flex flex-wrap items-center gap-2.5">
+      {/* Phones: badges beside the actions, links under the info. Wider: badges and links stack down the right. */}
+      <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-x-6 gap-y-3 border-b border-border px-[1.625rem] pb-5 pt-6 text-left [grid-template-areas:'badges_actions''info_info''links_links'] sm:px-9 sm:pb-7 sm:pt-8 @xl:grid-rows-[auto_auto_1fr] @xl:[grid-template-areas:'info_actions''info_badges''info_links']">
+          <div className="flex flex-wrap items-center gap-2.5 [grid-area:badges] @xl:justify-end">
+            {picks.length > 0 && (
+              <span className="inline-flex items-center gap-1 rounded-md bg-primary px-2 py-[0.1875rem] text-[0.6562rem] font-semibold uppercase tracking-[0.06em] text-[var(--hc-indigo-ink)]">
+                <svg width="11" height="11" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                  <path d="M8 0c.4 3.6 1.4 4.6 5 5-3.6.4-4.6 1.4-5 5-.4-3.6-1.4-4.6-5-5 3.6-.4 4.6-1.4 5-5z" />
+                </svg>
+                {t('ui.showcase.card.staffPick')} · {formatPickMonth(picks[0].month, 'short')}
+              </span>
+            )}
             {project.featured && (
               <span className="inline-flex items-center gap-1 rounded-md bg-primary px-2 py-[0.1875rem] text-[0.6562rem] font-semibold uppercase tracking-[0.06em] text-[var(--hc-indigo-ink)]">
                 <svg width="11" height="11" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
@@ -172,6 +176,7 @@ export function ProjectDetail({
               </span>
             )}
           </div>
+        <div className="flex min-w-0 flex-col gap-2.5 [grid-area:info]">
           {title}
           <div className="flex items-center gap-2">
             <span
@@ -182,8 +187,56 @@ export function ProjectDetail({
             </span>
             <span className="text-[0.8125rem] text-[var(--hc-ink-2)]">{t('ui.showcase.detail.by')} {byHandle}</span>
           </div>
+          <p className="m-0 max-w-[40rem] text-[1rem] leading-[1.5] text-[var(--hc-ink-2)]">{project.summary}</p>
+          {primaryLink && (
+            <div className="mt-1.5 flex flex-wrap items-center gap-x-3.5 gap-y-2">
+              <a
+                href={primaryLink.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex flex-shrink-0 items-center gap-2 rounded-[0.625rem] border border-[var(--hc-ink)] bg-[var(--hc-ink)] px-[1.125rem] py-2.5 text-[0.8125rem] font-semibold text-[var(--hc-paper)] no-underline transition-opacity hover:opacity-90"
+              >
+                {primaryLink.type === 'github' ? (
+                  <>
+                    <GitHubIcon size={15} />
+                    {t('ui.showcase.detail.viewOnGitHub')}
+                  </>
+                ) : (
+                  <>
+                    {t('ui.showcase.detail.visitSite')}
+                    <ArrowIcon size={14} />
+                  </>
+                )}
+              </a>
+              <span className="min-w-0 truncate text-[0.75rem] text-[var(--hc-ink-3)]">{domainText}</span>
+            </div>
+          )}
         </div>
-        <div className="flex flex-shrink-0 gap-2">
+        {secondaryLinks.length > 0 && (
+          <ul className="m-0 flex list-none flex-wrap items-center gap-2 p-0 [grid-area:links] @xl:self-end @xl:justify-end">
+            {secondaryLinks.map((link) => {
+              const labelled = linkNeedsLabel(link);
+              return (
+                <li key={link.url}>
+                  <a
+                    href={link.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    title={link.label}
+                    aria-label={labelled ? undefined : link.label}
+                    className={`inline-flex h-[2.125rem] items-center justify-center gap-1.5 rounded-[0.5625rem] border border-border bg-card text-[0.7812rem] font-medium text-[var(--hc-ink-2)] no-underline transition-colors hover:border-indigo-line hover:text-primary ${
+                      labelled ? 'px-[0.8125rem]' : 'w-[2.125rem]'
+                    }`}
+                  >
+                    <LinkIcon link={link} />
+                    {labelled && link.label}
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+        )}
+        <div className="flex flex-shrink-0 justify-end gap-2 [grid-area:actions]">
           <button
             onClick={handleShare}
             className="inline-flex h-[2.125rem] items-center gap-1.5 rounded-[0.5625rem] border border-border bg-card px-[0.8125rem] text-[0.7812rem] font-medium text-foreground transition-colors hover:border-indigo-line"
@@ -197,162 +250,165 @@ export function ProjectDetail({
       </div>
 
       {/* Body */}
-      <div className={`px-[1.625rem] pb-1 pt-[1.375rem] ${scrollBody ? 'flex-1 overflow-y-auto' : ''}`}>
-        {/* Preview */}
-        <div className="relative mb-[1.375rem] aspect-[16/10] overflow-hidden rounded-xl border border-border bg-muted">
-          {hasScreenshots ? (
-            <>
-              <button
-                type="button"
-                onClick={() => {
-                  setZoomIndex(previewIndex);
-                  setZoomOpen(true);
-                }}
-                className="block h-full w-full cursor-zoom-in"
-                aria-label={t('ui.showcase.detail.viewLarger')}
-              >
-                <img
-                  src={screenshots[previewIndex].src}
-                  alt={screenshots[previewIndex].alt}
-                  className="h-full w-full object-cover"
-                  style={{ objectPosition: `center ${screenshots[previewIndex].origin ?? 'top'}` }}
-                />
-              </button>
-              {screenshots.length > 1 && (
+      <div className={`px-[1.625rem] pb-3 pt-6 sm:px-9 sm:pb-5 sm:pt-8 ${scrollBody ? 'flex-1 overflow-y-auto' : ''}`}>
+        <div className="grid gap-x-10 gap-y-9 @[46rem]:grid-cols-[minmax(0,1fr)_15rem] @5xl:gap-x-12 @5xl:grid-cols-[minmax(0,1fr)_17rem]">
+          {/* Main column */}
+          <div className="min-w-0">
+            {/* Preview */}
+            <div className="relative mb-8 aspect-[16/10] overflow-hidden rounded-xl border border-border bg-muted">
+              {hasScreenshots ? (
                 <>
                   <button
                     type="button"
-                    onClick={() => setPreviewIndex((i) => (i === 0 ? screenshots.length - 1 : i - 1))}
-                    className="absolute left-2.5 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full bg-black/55 text-white backdrop-blur-sm transition-colors hover:bg-black/75"
-                    aria-label={t('ui.showcase.detail.previousScreenshot')}
+                    onClick={() => {
+                      setZoomIndex(previewIndex);
+                      setZoomOpen(true);
+                    }}
+                    className="block h-full w-full cursor-zoom-in"
+                    aria-label={t('ui.showcase.detail.viewLarger')}
                   >
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m15 18-6-6 6-6" /></svg>
+                    <img
+                      src={screenshots[previewIndex].src}
+                      alt={screenshots[previewIndex].alt}
+                      className="h-full w-full object-cover"
+                      style={{ objectPosition: `center ${screenshots[previewIndex].origin ?? 'top'}` }}
+                    />
                   </button>
-                  <button
-                    type="button"
-                    onClick={() => setPreviewIndex((i) => (i === screenshots.length - 1 ? 0 : i + 1))}
-                    className="absolute right-2.5 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full bg-black/55 text-white backdrop-blur-sm transition-colors hover:bg-black/75"
-                    aria-label={t('ui.showcase.detail.nextScreenshot')}
-                  >
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m9 18 6-6-6-6" /></svg>
-                  </button>
-                  <span className="pointer-events-none absolute bottom-2.5 right-2.5 rounded-full bg-black/60 px-2 py-0.5 text-[0.6875rem] font-medium text-white">
-                    {previewIndex + 1} / {screenshots.length}
-                  </span>
+                  {screenshots.length > 1 && (
+                    <>
+                      <button
+                        type="button"
+                        onClick={() => setPreviewIndex((i) => (i === 0 ? screenshots.length - 1 : i - 1))}
+                        className="absolute left-2.5 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full bg-black/55 text-white backdrop-blur-sm transition-colors hover:bg-black/75"
+                        aria-label={t('ui.showcase.detail.previousScreenshot')}
+                      >
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m15 18-6-6 6-6" /></svg>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setPreviewIndex((i) => (i === screenshots.length - 1 ? 0 : i + 1))}
+                        className="absolute right-2.5 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full bg-black/55 text-white backdrop-blur-sm transition-colors hover:bg-black/75"
+                        aria-label={t('ui.showcase.detail.nextScreenshot')}
+                      >
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m9 18 6-6-6-6" /></svg>
+                      </button>
+                      <span className="pointer-events-none absolute bottom-2.5 right-2.5 rounded-full bg-black/60 px-2 py-0.5 text-[0.6875rem] font-medium text-white">
+                        {previewIndex + 1} / {screenshots.length}
+                      </span>
+                    </>
+                  )}
                 </>
+              ) : (
+                <div className="grid h-full place-items-center text-5xl opacity-40">
+                  {getCategoryIcon(project.categories[0])}
+                </div>
               )}
-            </>
-          ) : (
-            <div className="grid h-full place-items-center text-5xl opacity-40">
-              {getCategoryIcon(project.categories[0])}
             </div>
-          )}
-        </div>
 
-        {/* Description */}
-        <p className="m-0 mb-2 whitespace-pre-wrap text-[0.9375rem] leading-[1.6] text-[var(--hc-ink-2)]">
-          {project.description}
-        </p>
-
-        {/* Categories */}
-        <div className="mt-5">
-          <SectionLabel>{t('ui.showcase.detail.categories')}</SectionLabel>
-          <div className="flex flex-wrap gap-1.5">
-            {project.categories.map((category) => (
-              <button
-                key={category}
-                onClick={() => onCategoryClick?.(category)}
-                className={`rounded-lg border border-border bg-card px-[0.6875rem] py-1.5 text-[0.7812rem] font-medium text-[var(--hc-ink-2)] transition-colors ${
-                  onCategoryClick ? 'cursor-pointer hover:border-indigo-line hover:text-primary' : ''
-                }`}
-              >
-                {category}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        <ChipSection label={t('ui.showcase.detail.worksWith')} chips={[...project.platforms, ...project.formats]} display={facetLabel} onClick={onTagClick} />
-        <ChipSection label={t('ui.showcase.detail.features')} chips={project.features} display={facetLabel} onClick={onTagClick} />
-        <ChipSection label={t('ui.showcase.detail.tags')} chips={project.tags ?? []} display={(tag) => `#${tag}`} onClick={onTagClick} />
-
-        {/* Meta table */}
-        <div className="mt-5 mb-1.5">
-          <MetaRow label={t('ui.showcase.detail.source')}>
-            <span className="inline-flex items-center gap-2">
-              <span className={`h-[0.4375rem] w-[0.4375rem] rounded-full ${oss ? 'bg-primary' : 'bg-closed'}`} />
-              {oss
-                ? t('ui.showcase.detail.sourceOpen')
-                : t('ui.showcase.detail.sourceClosed')}
-            </span>
-          </MetaRow>
-          <MetaRow label={t('ui.showcase.detail.createdBy')}>
-            <span className="inline-flex items-center gap-2">
-              {project.author.github && <GitHubIcon size={14} />}
-              {byHandle}
-            </span>
-          </MetaRow>
-          {oss && stars != null && <MetaRow label={t('ui.showcase.detail.githubStars')}>★ {stars.toLocaleString()}</MetaRow>}
-          <MetaRow label={t('ui.showcase.detail.dateAdded')}>{formatDate(project.dateAdded)}</MetaRow>
-          {lastActivity && (
-            <MetaRow label={oss ? t('ui.showcase.detail.lastRepoActivity') : t('ui.showcase.detail.lastUpdated')}>
-              <span className="inline-flex items-center gap-2">
-                {formatDate(lastActivity)}
-                {isActive && (
-                  <span className="inline-flex items-center gap-1.5 text-[0.75rem] text-[var(--hc-ink-3)]">
-                    · <span className="h-1.5 w-1.5 rounded-full bg-[#6fb088]" />
-                    {t('ui.showcase.detail.active')}
-                  </span>
+            {picks.map((pick) => (
+              <figure key={pick.month} className="m-0 mb-7 rounded-xl border border-indigo-line bg-indigo-soft px-5 py-4 sm:px-6 sm:py-5">
+                <figcaption className="mb-2.5 text-[0.6875rem] font-semibold uppercase tracking-[0.08em] text-primary">
+                  {t('ui.showcase.detail.staffPick')} · {formatPickMonth(pick.month)}
+                </figcaption>
+                {pick.whyHtml ? (
+                  <div
+                    className="hc-prose font-serif text-[1.0625rem] italic leading-[1.55] text-foreground"
+                    dangerouslySetInnerHTML={{ __html: pick.whyHtml }}
+                  />
+                ) : (
+                  <p className="m-0 font-serif text-[1.0625rem] italic leading-[1.55] text-foreground">{pick.why}</p>
                 )}
-              </span>
-            </MetaRow>
-          )}
-          {secondaryLinks.length > 0 && (
-            <MetaRow label={t('ui.showcase.detail.links')}>
-              <div className="flex flex-wrap gap-1.5">
-                {secondaryLinks.map((link, i) => (
-                  <a
-                    key={i}
-                    href={link.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-card px-2.5 py-1 text-[0.7812rem] font-medium text-[var(--hc-ink-2)] no-underline transition-colors hover:border-indigo-line hover:text-primary"
-                  >
-                    {link.type === 'github' && <GitHubIcon size={13} />}
-                    {link.label}
+                <div className="mt-3 text-[0.8125rem] text-[var(--hc-ink-2)]">
+                  {t('ui.showcase.detail.pickedBy')}{' '}
+                  <a href={`${URLS.APP}/@${pick.by}`} target="_blank" rel="noreferrer noopener" className="text-primary no-underline hover:underline">
+                    @{pick.by}
                   </a>
-                ))}
-              </div>
-            </MetaRow>
-          )}
-        </div>
-      </div>
+                </div>
+              </figure>
+            ))}
 
-      {/* Footer */}
-      <div className="flex items-center justify-between gap-3.5 border-t border-border bg-muted px-[1.625rem] py-4">
-        <span className="min-w-0 flex-1 overflow-hidden text-ellipsis whitespace-nowrap text-[0.75rem] text-[var(--hc-ink-3)]">
-          {domainText}
-        </span>
-        {primaryLink && (
-          <a
-            href={primaryLink.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex flex-shrink-0 items-center gap-2 rounded-[0.625rem] border border-[var(--hc-ink)] bg-[var(--hc-ink)] px-[1.125rem] py-2.5 text-[0.8125rem] font-semibold text-[var(--hc-paper)] no-underline transition-opacity hover:opacity-90"
-          >
-            {oss ? (
-              <>
-                <GitHubIcon size={15} />
-                {t('ui.showcase.detail.viewOnGitHub')}
-              </>
+            <SectionLabel>{t('ui.showcase.detail.about')}</SectionLabel>
+            {project.descriptionHtml ? (
+              <div
+                className="hc-prose text-[0.9375rem] leading-[1.6] text-[var(--hc-ink-2)]"
+                dangerouslySetInnerHTML={{ __html: project.descriptionHtml }}
+              />
             ) : (
-              <>
-                {t('ui.showcase.detail.visitSite')}
-                <ArrowIcon size={14} />
-              </>
+              <p className="m-0 whitespace-pre-wrap text-[0.9375rem] leading-[1.6] text-[var(--hc-ink-2)]">
+                {project.description}
+              </p>
             )}
-          </a>
-        )}
+
+            {project.tags && project.tags.length > 0 && (
+              <div className="mt-8">
+                <SectionLabel>{t('ui.showcase.detail.tags')}</SectionLabel>
+                <Chips chips={project.tags} display={(tag) => `#${tag}`} onClick={onTagClick} />
+              </div>
+            )}
+          </div>
+
+          {/* At a glance */}
+          <aside className="min-w-0 @[46rem]:border-l @[46rem]:border-border @[46rem]:pl-8">
+            {project.connects.length > 0 && (
+              <Fact label={t('ui.showcase.detail.builtWith')}>
+                <Chips chips={project.connects} display={(c) => t(`ui.showcase.detail.connects.${c}`)} />
+              </Fact>
+            )}
+            {!oss && (
+              <Fact label={t('ui.showcase.detail.source')}>
+                <span className="inline-flex items-center gap-2">
+                  <span className="h-[0.4375rem] w-[0.4375rem] rounded-full bg-closed" />
+                  {t('ui.showcase.detail.closedSource')}
+                </span>
+                <p className="m-0 mt-1.5 text-[0.75rem] leading-snug text-[var(--hc-ink-3)]">{t('ui.showcase.detail.closedNote')}</p>
+              </Fact>
+            )}
+            {project.platforms.length + project.formats.length > 0 && (
+              <Fact label={t('ui.showcase.detail.worksWith')}>
+                <Chips chips={[...project.platforms, ...project.formats]} display={facetLabel} onClick={onTagClick} />
+              </Fact>
+            )}
+            <Fact label={t('ui.showcase.detail.categories')}>
+              <Chips chips={project.categories} display={(c) => c} onClick={onCategoryClick} />
+            </Fact>
+            <Fact label={t('ui.showcase.detail.features')}>
+              <Chips chips={project.features} display={facetLabel} onClick={onTagClick} />
+            </Fact>
+            <Fact label={t('ui.showcase.detail.createdBy')}>
+              <span className="inline-flex items-center gap-2">
+                {project.author.github && <GitHubIcon size={14} />}
+                {byHandle}
+              </span>
+              <dl className="m-0 mt-2 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-[0.75rem] text-[var(--hc-ink-3)]">
+                <dt>{t('ui.showcase.detail.dateAdded')}</dt>
+                <dd className="m-0 whitespace-nowrap text-[var(--hc-ink-2)]">{formatDate(project.dateAdded)}</dd>
+                {lastActivity && (
+                  <>
+                    <dt>{oss ? t('ui.showcase.detail.lastRepoActivity') : t('ui.showcase.detail.lastUpdated')}</dt>
+                    <dd className="m-0 flex flex-wrap items-center gap-x-1.5 text-[var(--hc-ink-2)]">
+                      <span className="whitespace-nowrap">{formatDate(lastActivity)}</span>
+                      {isActive && (
+                        <TooltipProvider delayDuration={150}>
+                          <Tooltip>
+                            <TooltipTrigger asChild>
+                              <span tabIndex={0} className="ml-1 inline-flex cursor-help items-center gap-1.5 underline decoration-dotted underline-offset-2">
+                                <span className="h-1.5 w-1.5 rounded-full bg-[#6fb088]" />
+                                {t('ui.showcase.detail.active')}
+                              </span>
+                            </TooltipTrigger>
+                            <TooltipContent className="max-w-[16rem] text-[0.75rem] leading-snug">
+                              {t('ui.showcase.detail.activeHint')}
+                            </TooltipContent>
+                          </Tooltip>
+                        </TooltipProvider>
+                      )}
+                    </dd>
+                  </>
+                )}
+              </dl>
+            </Fact>
+          </aside>
+        </div>
       </div>
 
       {/* Fullscreen screenshot viewer */}

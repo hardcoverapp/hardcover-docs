@@ -21,7 +21,7 @@ author:
 links:
   - label: "Website"
     url: "https://bookfeed.robb.dev"
-    type: "website"
+    type: "home"
   - label: "GitHub"
     url: "https://github.com/RobBrazier/bookfeed"
     type: "github"

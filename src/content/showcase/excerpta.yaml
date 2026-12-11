@@ -31,7 +31,7 @@ links:
     type: "store"
   - label: "Website"
     url: "https://excerpta.ink"
-    type: "website"
+    type: "home"
 
 categories:
   - "Mobile App"

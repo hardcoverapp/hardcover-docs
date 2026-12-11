@@ -29,7 +29,7 @@ author:
 links:
   - label: "Website"
     url: "https://atriumlibrary.com"
-    type: "website"
+    type: "home"
   - label: "Open the app"
     url: "https://atriumlibrary.com/app/"
     type: "demo"

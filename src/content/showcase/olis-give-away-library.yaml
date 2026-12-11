@@ -20,7 +20,7 @@ author:
 links:
   - label: "Website"
     url: "https://books.oli.fan/"
-    type: "website"
+    type: "home"
   - label: "Website (German)"
     url: "https://bücher.oli.fan/"
     type: "website"

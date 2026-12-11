@@ -1,6 +1,6 @@
 import { z } from 'astro/zod';
 
-import { CATEGORIES, CONNECTIONS, FEATURES, FORMATS, PLATFORMS } from '../components/showcase/types';
+import { CATEGORIES, CONNECTIONS, FEATURES, FORMATS, LINK_TYPES, PLATFORMS } from '../components/showcase/types';
 
 // Kept out of content.config.ts so tests can import it without astro:content.
 export const showcaseSchema = z.object({
@@ -18,7 +18,7 @@ export const showcaseSchema = z.object({
 	links: z.array(z.object({
 		label: z.string(),
 		url: z.url(),
-		type: z.enum(['website', 'github', 'store', 'docs', 'demo']),
+		type: z.enum(LINK_TYPES),
 	})),
 	categories: z.array(z.enum(CATEGORIES)).min(1),
 	platforms: z.array(z.enum(PLATFORMS)).default([]),

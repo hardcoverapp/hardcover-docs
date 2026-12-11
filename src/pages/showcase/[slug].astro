@@ -12,16 +12,19 @@ import { getCollection } from 'astro:content';
 import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
 
 import { ProjectPage } from '@/components/showcase/ProjectPage';
+import { URLS } from '@/Consts';
+import { withRenderedMarkdown } from '@/lib/markdown';
 
 export async function getStaticPaths() {
   const showcaseEntries = await getCollection('showcase');
   return showcaseEntries.map((entry) => ({
     params: { slug: entry.data.slug },
-    props: { project: entry.data },
+    props: { project: entry.data, filePath: entry.filePath },
   }));
 }
 
-const { project } = Astro.props;
+const { project, filePath } = Astro.props;
+const rendered = await withRenderedMarkdown(project);
 const { slug } = Astro.params;
 
 // First screenshot makes a better card than the generic OG image.
@@ -40,7 +43,8 @@ const canonicalUrl = `https://docs.hardcover.app/showcase/${slug}`;
         description: project.summary,
         template: 'splash',
         tableOfContents: false,
-        editUrl: false,
+        // Points at the project's YAML, so "Edit page" invites fixes to the entry itself.
+        editUrl: `${URLS.GITHUB_EDIT}${filePath}`,
         next: false,
         prev: false,
         head: [
@@ -57,5 +61,5 @@ const canonicalUrl = `https://docs.hardcover.app/showcase/${slug}`;
     }}
     hasSidebar={false}
 >
-    <ProjectPage project={project} client:load/>
+    <ProjectPage project={rendered} client:load/>
 </StarlightPage>

@@ -221,8 +221,8 @@
       "tagline": "Apps, scripts, and tools the community has built on the API.",
       "stats": {
         "projects": "projects",
-        "categories": "categories",
-        "githubStars": "GitHub stars"
+        "recent": "new in 90 days",
+        "platforms": "platforms"
       },
       "rules": {
         "badge": "Featured",
@@ -237,6 +237,10 @@
         "closedSource": "Closed source"
       },
       "sections": {
+        "staffPick": {
+          "title": "Staff pick",
+          "subtitle": "<month/> · chosen by the Hardcover team"
+        },
         "featured": {
           "title": "Featured",
           "subtitle": "Team picks · open source, with screenshots"
@@ -256,6 +260,8 @@
       },
       "card": {
         "featured": "Featured",
+        "staffPick": "Staff pick",
+        "pickedIn": "Picked <month/>",
         "oss": "OSS",
         "closed": "Closed"
       },
@@ -266,6 +272,20 @@
         "shareTitle": "Copy link to this project",
         "close": "Close (Esc)",
         "allProjects": "All projects",
+        "staffPick": "Staff pick",
+        "pickedBy": "Picked by",
+        "about": "About",
+        "atAGlance": "At a glance",
+        "builtWith": "Built with",
+        "connects": {
+          "api": "Hardcover API",
+          "sdk": "Hardcover SDK",
+          "oauth": "Sign in with Hardcover",
+          "pat": "API token",
+          "export": "CSV export"
+        },
+        "closedSource": "Closed source",
+        "closedNote": "Listed for discoverability, not vetted by Hardcover",
         "viewLarger": "View screenshot larger",
         "previousScreenshot": "Previous screenshot",
         "nextScreenshot": "Next screenshot",
@@ -274,15 +294,13 @@
         "features": "Features",
         "tags": "Tags",
         "source": "Source",
-        "sourceOpen": "Open source — fork it, contribute, or read the code",
-        "sourceClosed": "Closed source — listed for discoverability, not vetted by Hardcover",
         "createdBy": "Created by",
         "githubStars": "GitHub stars",
         "dateAdded": "Date added",
         "lastRepoActivity": "Last repo activity",
         "lastUpdated": "Last updated",
         "active": "active",
-        "links": "Links",
+        "activeHint": "Code was pushed to the GitHub repo in the last 90 days.",
         "viewOnGitHub": "View on GitHub",
         "visitSite": "Visit site",
         "visitDeveloperSite": "Visit the developer's site"
@@ -333,7 +351,7 @@
       "backToApp": {
         "text": "Just here to read? Head back to the app.",
         "button": "Back to Hardcover app",
-        "findUs": "Find us"
+        "getApp": "Or get the mobile app"
       },
       "paths": {
         "dev": {

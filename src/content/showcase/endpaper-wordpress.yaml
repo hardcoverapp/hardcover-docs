@@ -24,7 +24,7 @@ links:
     type: "github"
   - label: "Launch post"
     url: "https://andersnoren.se/introducing-endpaper-hardcover-book-blocks-for-wordpress/"
-    type: "website"
+    type: "article"
 
 categories:
   - "Integration"

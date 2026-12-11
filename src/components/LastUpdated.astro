@@ -1,11 +1,13 @@
 ---
 import LocalDate from './LocalDate.astro';
 
-const { lastUpdated } = Astro.locals.starlightRoute;
+const { lastUpdated, entry } = Astro.locals.starlightRoute;
+// Splash pages are assembled from components and YAML, so the MDX file's git date says nothing about their content.
+const show = lastUpdated && entry.data.template !== 'splash';
 ---
 
 {
-    lastUpdated && (
+    show && (
         <p data-footer-last-updated>
             {Astro.locals.t('page.lastUpdated')}{' '}
             <LocalDate date={lastUpdated} />

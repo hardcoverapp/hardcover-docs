@@ -40,7 +40,7 @@ author:
 links:
   - label: "Website"
     url: "https://lorereader.app"
-    type: "website"
+    type: "home"
   - label: "TestFlight Beta"
     url: "https://testflight.apple.com/join/EKyAvH5B"
     type: "store"

@@ -21,7 +21,7 @@ author:
 links:
   - label: "Website"
     url: "https://www.pastreads.com"
-    type: "website"
+    type: "home"
   - label: "App Store"
     url: "https://apps.apple.com/us/app/pastreads/id6765953167"
     type: "store"

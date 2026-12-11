@@ -27,7 +27,7 @@ links:
     type: "store"
   - label: "Website"
     url: "https://picosphere.net/octavo"
-    type: "website"
+    type: "home"
 
 categories:
   - "Mobile App"
