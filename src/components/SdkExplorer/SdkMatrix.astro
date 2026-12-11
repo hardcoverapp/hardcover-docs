@@ -4,7 +4,7 @@
  *   <SdkMatrix part="languages" />   one row per language
  *   <SdkMatrix part="features" />    the feature matrix, in reader-facing groups
  */
-import { DOCS, languages, languageStatus, matrix, packageName, PARTIAL_NOTES, SHORT_NAMES, type Status } from "./lib/languages";
+import { developmentBranch, DOCS, languages, languageStatus, matrix, packageName, PARTIAL_NOTES, SHORT_NAMES, type Status } from "./lib/languages";
 
 interface Props {
     part: "languages" | "features";
@@ -53,7 +53,7 @@ const languageName = (id: string) => languages.find((language) => language.id ==
             {languages.map((language) => (
                 <tr>
                     <th scope="row">{DOCS[language.id] ? <a href={DOCS[language.id]}>{language.name}</a> : language.name}</th>
-                    <td>{languageStatus(language)}</td>
+                    <td>{developmentBranch(language) ? <a href={developmentBranch(language)} target="_blank" rel="noopener noreferrer">{languageStatus(language)}</a> : languageStatus(language)}</td>
                     <td>{packageName(language) ? <code>{packageName(language)}</code> : "Not yet"}</td>
                 </tr>
             ))}
@@ -84,7 +84,9 @@ const languageName = (id: string) => languages.find((language) => language.id ==
                                     )}
                                 </span>
                                 {SHORT_NAMES[language.id] && <span class="sdkm-lang-status">{SHORT_NAMES[language.id]!.note}</span>}
-                                <span class="sdkm-lang-status">{languageStatus(language)}</span>
+                                <span class="sdkm-lang-status">
+                                    {developmentBranch(language) ? <a href={developmentBranch(language)} target="_blank" rel="noopener noreferrer">{languageStatus(language, true)}</a> : languageStatus(language, true)}
+                                </span>
                             </th>
                         ))}
                     </tr>
@@ -237,6 +239,7 @@ const languageName = (id: string) => languages.find((language) => language.id ==
         font-size: 0.72rem;
         font-weight: 400;
         color: var(--hc-ink-2);
+        white-space: nowrap;
     }
 
     .sdkm th[scope="row"] {

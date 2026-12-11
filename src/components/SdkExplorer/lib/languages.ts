@@ -1,6 +1,7 @@
 // The SDK languages and what each supports, from the SDK repo's languages.json
 // (the source of its README matrix), shaped for readers: each resource's read
 // and write rows become one row, and rows only SDK contributors need are left out.
+import { URLS } from "@/Consts";
 import data from "../languages.json";
 import { isPrerelease, latestRelease } from "./releases";
 
@@ -130,9 +131,21 @@ export function matrix(): MatrixGroup[] {
 }
 
 /** "Pre-release (0.1.0)", "Released (1.2.0)" or "Planned". */
-export function languageStatus(language: Language): string {
+// Languages being built but not yet released, with the branch the work is on.
+// Kept here rather than in the synced languages.json, which only knows planned or released.
+const IN_DEVELOPMENT: Record<string, string> = {
+  swift: `${URLS.SDK_GITHUB}/tree/swift-0.1.0`,
+};
+
+/** The branch an unreleased language is being built on, if any. */
+export function developmentBranch(language: Language): string | undefined {
+  return latestRelease(language.id) ? undefined : IN_DEVELOPMENT[language.id];
+}
+
+/** `short` is for the narrow feature-table headers. */
+export function languageStatus(language: Language, short = false): string {
   const release = latestRelease(language.id);
-  if (!release) return "Planned";
+  if (!release) return IN_DEVELOPMENT[language.id] ? (short ? "In dev" : "In development") : "Planned";
 
   return isPrerelease(release) ? `Pre-release (${release})` : `Released (${release})`;
 }

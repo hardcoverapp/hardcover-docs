@@ -25,14 +25,14 @@ it("marks a merged row done only when both halves are", () => {
   expect(library.status.typescript === "done").toBe(both);
 });
 
-it("names the TypeScript package and release, and the rest as planned", () => {
+it("names the TypeScript package and release, Swift as in development, and the rest as planned", () => {
   const typescript = languages.find((l) => l.id === "typescript")!;
   expect(packageName(typescript)).toBe("@hardcover/sdk");
   expect(languageStatus(typescript)).toMatch(/^(Pre-release|Released) \(\d/);
 
   for (const language of languages.filter((l) => l.id !== "typescript")) {
     expect(packageName(language)).toBeUndefined();
-    expect(languageStatus(language)).toBe("Planned");
+    expect(languageStatus(language)).toBe(language.id === "swift" ? "In development" : "Planned");
   }
 });
 
