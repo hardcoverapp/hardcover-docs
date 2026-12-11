@@ -8,19 +8,26 @@ import QuerySnippet from './QuerySnippet.astro';
 import StartHere from './StartHere.astro';
 import Community from './Community.astro';
 import BackToApp from './BackToApp.astro';
+import { currentPickMonth } from '@/lib/showcase';
 import type { ShowcaseProject } from '../showcase/types';
 
 const showcaseEntries = await getCollection('showcase');
 
-const featuredProjects: ShowcaseProject[] = showcaseEntries
-  .filter((entry) => entry.data.featured)
+const newestProjects: ShowcaseProject[] = showcaseEntries
   .map((entry) => ({
     ...entry.data,
     dateAdded: new Date(entry.data.dateAdded),
     dateUpdated: new Date(entry.data.dateUpdated),
   }))
-  .sort((a, b) => (b.stats?.githubStars ?? 0) - (a.stats?.githubStars ?? 0))
-  .slice(0, 3);
+  .sort((a, b) => b.dateAdded.getTime() - a.dateAdded.getTime());
+
+// The current staff pick leads, then the newest additions fill the row.
+const pickMonth = currentPickMonth(newestProjects);
+const isCurrentPick = (p: ShowcaseProject) => p.picks.some((pick) => pick.month === pickMonth);
+const communityProjects = [
+  ...newestProjects.filter(isCurrentPick),
+  ...newestProjects.filter((p) => !isCurrentPick(p)),
+].slice(0, 3);
 
 // Copy from the design mock. Link targets are best-effort to existing routes.
 const locale = Astro.currentLocale;
@@ -41,9 +48,7 @@ const libLinks = [
 ];
 // Whichever is newer: the latest SDK release or the latest showcase project.
 const sdkRelease = latestChangelogRelease(sdkChangelog);
-const newestProject = showcaseEntries
-  .map((entry) => entry.data)
-  .sort((a, b) => b.dateAdded.getTime() - a.dateAdded.getTime())[0];
+const newestProject = newestProjects[0];
 const news = sdkRelease && (!newestProject || sdkRelease.date >= newestProject.dateAdded)
   ? {
       text: useTokenTranslation('ui.landing.hero.badgeSdk', locale, { version: () => sdkRelease.version }),
@@ -58,6 +63,11 @@ const tryChips = ['getting started', 'authentication', 'mutations', 'editions', 
 ---
 
 <div class="landing not-content">
+  <!-- Back to app, first so readers who landed here by mistake see it before anything else -->
+  <div class="backapp-wrap">
+    <BackToApp />
+  </div>
+
   <!-- Split hero: pitch + example query/response -->
   <section class="hero">
     <div class="hero-copy">
@@ -73,31 +83,30 @@ const tryChips = ['getting started', 'authentication', 'mutations', 'editions', 
       <p class="hero-tagline">
         {t('ui.landing.hero.tagline')}
       </p>
+      <!-- Search + try chips -->
+      <div class="hero-search-wrap">
+        <button type="button" class="hero-search" id="hero-search" aria-label={t('ui.landing.hero.searchLabel')}>
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="9" cy="9" r="6"/><path d="m14 14 4 4" stroke-linecap="round"/></svg>
+          <span class="hero-search-ph">{t('ui.landing.hero.searchPlaceholder')}</span>
+          <span class="hero-kbd">⌘K</span>
+        </button>
+        <div class="hero-chips">
+          {tryChips.map((c) => (
+            <button type="button" class="hero-chip" data-query={c}>
+              <svg width="12" height="12" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="9" cy="9" r="6"/><path d="m14 14 4 4" stroke-linecap="round"/></svg>
+              {c}
+            </button>
+          ))}
+        </div>
+      </div>
     </div>
     <QuerySnippet />
   </section>
 
-  <!-- Search + try chips -->
-  <div class="hero-search-wrap">
-    <button type="button" class="hero-search" id="hero-search" aria-label={t('ui.landing.hero.searchLabel')}>
-      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="9" cy="9" r="6"/><path d="m14 14 4 4" stroke-linecap="round"/></svg>
-      <span class="hero-search-ph">{t('ui.landing.hero.searchPlaceholder')}</span>
-      <span class="hero-kbd">⌘K</span>
-    </button>
-    <div class="hero-chips">
-      {tryChips.map((c) => (
-        <button type="button" class="hero-chip" data-query={c}>
-          <svg width="12" height="12" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="9" cy="9" r="6"/><path d="m14 14 4 4" stroke-linecap="round"/></svg>
-          {c}
-        </button>
-      ))}
-    </div>
-  </div>
-
-  <!-- Back to app + socials -->
-  <div class="backapp-wrap">
-    <BackToApp />
-  </div>
+  <!-- Start here -->
+  <section class="section">
+    <StartHere />
+  </section>
 
   <!-- Two-path fork -->
   <section class="paths">
@@ -117,14 +126,9 @@ const tryChips = ['getting started', 'authentication', 'mutations', 'editions', 
     />
   </section>
 
-  <!-- Start here -->
-  <section class="section">
-    <StartHere />
-  </section>
-
   <!-- Community + Discord -->
   <section class="section">
-    <Community projects={featuredProjects} />
+    <Community projects={communityProjects} pickMonth={pickMonth} />
   </section>
 </div>
 
@@ -163,9 +167,7 @@ const tryChips = ['getting started', 'authentication', 'mutations', 'editions', 
 
 <style>
   .landing {
-    max-width: 70rem;
     margin: 0 auto;
-    padding: 0 clamp(1rem, 4vw, 3rem);
   }
 
   /* Hero */
@@ -174,7 +176,24 @@ const tryChips = ['getting started', 'authentication', 'mutations', 'editions', 
     grid-template-columns: 1fr 1fr;
     gap: clamp(2rem, 4vw, 3rem);
     align-items: center;
-    padding: clamp(2.5rem, 5vw, 3.75rem) 0 clamp(1.25rem, 3vw, 1.75rem);
+    padding: clamp(2.5rem, 5vw, 4rem) 0 clamp(3.5rem, 7vw, 5.5rem);
+  }
+  /* Side by side, the snippet matches the copy column's height. Zero height
+     plus 100% min-height keeps it out of the row's sizing, so switching tabs
+     can't resize the hero. */
+  @media (min-width: 861px) {
+    .hero { align-items: stretch; }
+    .hero > :global(.qsnip) {
+      display: flex;
+      flex-direction: column;
+      height: 0;
+      min-height: 100%;
+    }
+    .hero :global(.qsnip-pre) {
+      flex: 1;
+      height: auto;
+      min-height: 0;
+    }
   }
   @media (max-width: 860px) {
     .hero { grid-template-columns: 1fr; }
@@ -206,7 +225,7 @@ const tryChips = ['getting started', 'authentication', 'mutations', 'editions', 
     font-family: var(--font-serif);
     font-weight: 450;
     font-size: clamp(2.2rem, 4.4vw, 3.4rem);
-    line-height: 0.98;
+    line-height: 1.1;
     letter-spacing: -0.025em;
     margin: 0 0 1.125rem;
     color: var(--hc-ink);
@@ -223,12 +242,11 @@ const tryChips = ['getting started', 'authentication', 'mutations', 'editions', 
 
   /* Search */
   .hero-search-wrap {
-    max-width: 45rem;
-    margin: 0 auto;
-    padding-bottom: clamp(1.5rem, 3vw, 2rem);
+    margin-top: 2rem;
+    max-width: 32rem;
   }
   .backapp-wrap {
-    padding-bottom: clamp(2.5rem, 5vw, 3.25rem);
+    padding-top: clamp(1rem, 2vw, 1.5rem);
   }
   .hero-search {
     width: 100%;
@@ -265,8 +283,7 @@ const tryChips = ['getting started', 'authentication', 'mutations', 'editions', 
   .hero-chips {
     display: flex;
     gap: 0.5rem;
-    justify-content: center;
-    margin-top: 0.875rem;
+    margin-top: 1rem;
     flex-wrap: wrap;
   }
   .hero-chip {
@@ -289,12 +306,15 @@ const tryChips = ['getting started', 'authentication', 'mutations', 'editions', 
   /* Paths */
   .paths {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
-    gap: 1.25rem;
-    padding-bottom: clamp(2.5rem, 5vw, 3.25rem);
+    grid-template-columns: 1fr;
+    gap: clamp(1.25rem, 2.5vw, 1.75rem);
+    padding-bottom: clamp(3.5rem, 7vw, 5.5rem);
+  }
+  @media (min-width: 861px) {
+    .paths { grid-template-columns: repeat(2, 1fr); }
   }
 
   .section {
-    padding-bottom: clamp(2.5rem, 5vw, 3.5rem);
+    padding-bottom: clamp(3.5rem, 7vw, 5.5rem);
   }
 </style>

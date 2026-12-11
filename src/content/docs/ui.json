@@ -351,7 +351,7 @@
       "backToApp": {
         "text": "Just here to read? Head back to the app.",
         "button": "Back to Hardcover app",
-        "findUs": "Find us"
+        "getApp": "Or get the mobile app"
       },
       "paths": {
         "dev": {

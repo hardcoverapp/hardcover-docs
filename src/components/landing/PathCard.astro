@@ -60,7 +60,7 @@ const colorVar =
     background: var(--hc-card);
     border: 1px solid var(--hc-rule);
     border-radius: 1rem;
-    padding: 1.75rem;
+    padding: clamp(1.5rem, 3vw, 2.25rem);
     box-shadow: var(--hc-shadow);
     transition: transform 0.18s ease, box-shadow 0.18s ease;
   }
@@ -78,7 +78,7 @@ const colorVar =
     display: flex;
     align-items: center;
     gap: 0.75rem;
-    margin-bottom: 1.125rem;
+    margin-bottom: 1.5rem;
   }
   .path-icon {
     width: 2.75rem;
@@ -102,14 +102,14 @@ const colorVar =
     font-size: 1.7rem;
     line-height: 1.05;
     letter-spacing: -0.015em;
-    margin: 0 0 0.5rem;
+    margin: 0 0 0.75rem;
     color: var(--hc-ink);
   }
   .path-desc {
     font-size: 0.875rem;
     line-height: 1.5;
     color: var(--hc-ink-2);
-    margin: 0 0 1.125rem;
+    margin: 0 0 1.5rem;
   }
   .path-links {
     display: flex;
@@ -120,7 +120,7 @@ const colorVar =
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 0.6875rem 0.125rem;
+    padding: 0.875rem 0.125rem;
     border-bottom: 1px solid var(--hc-rule-2);
     font-size: 0.875rem;
     color: var(--hc-ink);
