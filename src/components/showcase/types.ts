@@ -31,6 +31,8 @@ export interface ShowcasePick {
   by: string;
   /** Markdown, shown as the pick's quote. */
   why: string;
+  /** `why` rendered from Markdown at build time. */
+  whyHtml?: string;
 }
 
 export interface ShowcaseProject {
@@ -38,6 +40,8 @@ export interface ShowcaseProject {
   slug: string;
   summary: string;
   description: string;
+  /** `description` rendered from Markdown at build time. */
+  descriptionHtml?: string;
   author: ShowcaseAuthor;
   links: ShowcaseLink[];
   categories: string[];

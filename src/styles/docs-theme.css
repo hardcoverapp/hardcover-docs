@@ -247,6 +247,56 @@
     }
 }
 
+/* ── Rendered Markdown outside the docs pipeline (showcase descriptions,
+   staff pick notes). Those components are .not-content, so Starlight's
+   prose styles don't reach them. ─────────────────────────────────── */
+.hc-prose > :first-child { margin-top: 0; }
+.hc-prose > :last-child { margin-bottom: 0; }
+.hc-prose :is(p, ul, ol, blockquote, pre, table) { margin: 0 0 0.875em; }
+.hc-prose :is(ul, ol) { padding-inline-start: 1.25em; }
+.hc-prose ul { list-style: disc; }
+.hc-prose ol { list-style: decimal; }
+.hc-prose li + li { margin-top: 0.25em; }
+.hc-prose li::marker { color: var(--hc-ink-3); }
+.hc-prose :is(h1, h2, h3, h4, h5, h6) {
+    margin: 1.25em 0 0.5em;
+    font-family: var(--font-sans);
+    font-size: 1em;
+    font-weight: 600;
+    color: var(--hc-ink);
+}
+.hc-prose :is(strong, b) { font-weight: 600; color: var(--hc-ink); }
+.hc-prose a {
+    color: var(--hc-indigo);
+    text-decoration: underline;
+    text-decoration-color: var(--hc-indigo-line);
+    text-underline-offset: 0.2em;
+}
+.hc-prose a:hover { text-decoration-color: var(--hc-indigo); }
+.hc-prose :not(pre) > code {
+    background: var(--hc-paper-2);
+    border: 1px solid var(--hc-rule);
+    border-radius: 5px;
+    padding: 0.05em 0.4em;
+    font-family: var(--font-mono);
+    font-size: 0.85em;
+    color: var(--hc-ink);
+}
+.hc-prose pre {
+    overflow-x: auto;
+    padding: 0.75em 1em;
+    border-radius: 8px;
+    background: var(--hc-code-bg);
+    color: var(--hc-code-fg);
+    font-family: var(--font-mono);
+    font-size: 0.85em;
+}
+.hc-prose blockquote {
+    padding-inline-start: 1em;
+    border-inline-start: 3px solid var(--hc-rule);
+    color: var(--hc-ink-2);
+}
+
 /* Text size from the display settings panel. Percentages scale from the
    browser's own default, so a reader's browser setting still applies. */
 :root[data-text-size='small'] { font-size: 87.5%; }
