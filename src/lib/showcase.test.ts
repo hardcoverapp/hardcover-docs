@@ -3,11 +3,13 @@ import {
     facetLabel,
     getLastActivity,
     hostname,
+    isOpenSource,
     isRepoActive,
+    linkNeedsLabel,
+    linkService,
     repoPath,
     resolveProjectLinks,
 } from './showcase.ts';
-import { isOpenSource } from '@/components/showcase/ShowcaseCard';
 import type { ShowcaseProject, ShowcaseLink } from '@/components/showcase/types';
 
 function project(overrides: Partial<ShowcaseProject> = {}): ShowcaseProject {
@@ -56,6 +58,24 @@ describe('isOpenSource', () => {
     });
 });
 
+describe('linkService / linkNeedsLabel', () => {
+    const link = (label: string, url: string, type: ShowcaseLink['type']): ShowcaseLink => ({ label, url, type });
+
+    test('services match their domains and subdomains', () => {
+        expect(linkService(link('App Store', 'https://apps.apple.com/app/id1', 'store'))).toBe('appstore');
+        expect(linkService(link('Discord', 'https://discord.gg/abc', 'social'))).toBe('discord');
+        expect(linkService(link('Blog', 'https://someone.substack.com/p/x', 'blog'))).toBe('substack');
+        expect(linkService(link('Site', 'https://notdiscord.gg', 'website'))).toBeNull();
+    });
+
+    test('labels that only repeat the icon are hidden', () => {
+        expect(linkNeedsLabel(link('Website', 'https://myapp.com', 'home'))).toBe(false);
+        expect(linkNeedsLabel(link('Google Play', 'https://play.google.com/store/apps', 'store'))).toBe(false);
+        expect(linkNeedsLabel(link('TestFlight Beta', 'https://testflight.apple.com/join/x', 'store'))).toBe(true);
+        expect(linkNeedsLabel(link('Launch post', 'https://blog.example.com/post', 'article'))).toBe(true);
+    });
+});
+
 describe('resolveProjectLinks', () => {
     test('OSS project: github is primary, domain is github.com/owner/repo', () => {
         const p = project({ links: [gh('https://github.com/owner/repo'), web('https://demo.app')] });
@@ -72,6 +92,20 @@ describe('resolveProjectLinks', () => {
         expect(oss).toBe(false);
         expect(primaryLink?.type).toBe('website');
         expect(domain).toBe('myapp.com');
+    });
+
+    test('OSS project with a home link: home is primary, github moves to the secondary links', () => {
+        const home = { label: 'Website', url: 'https://www.myapp.com', type: 'home' } as const;
+        const { oss, primaryLink, secondaryLinks, domain } = resolveProjectLinks(project({ links: [gh('https://github.com/o/r'), home] }));
+        expect(oss).toBe(true);
+        expect(primaryLink?.type).toBe('home');
+        expect(domain).toBe('myapp.com');
+        expect(secondaryLinks.map((l) => l.type)).toEqual(['github']);
+    });
+
+    test('closed project: a home link beats other sites', () => {
+        const p = project({ links: [web('https://other.com'), { label: 'Website', url: 'https://myapp.com', type: 'home' }] });
+        expect(resolveProjectLinks(p).primaryLink?.type).toBe('home');
     });
 
     test('no links: no primary, domain is null (caller shows a fallback)', () => {

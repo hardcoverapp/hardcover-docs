@@ -28,7 +28,7 @@ links:
     type: "github"
   - label: "Website"
     url: "https://ivdorado.es"
-    type: "website"
+    type: "home"
 
 categories:
   - "Integration"

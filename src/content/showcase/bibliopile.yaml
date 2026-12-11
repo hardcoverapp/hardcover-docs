@@ -21,7 +21,7 @@ author:
 links:
   - label: 'Website'
     url: 'https://bibliopile.com'
-    type: 'website'
+    type: 'home'
 
 categories:
   - 'Web App'

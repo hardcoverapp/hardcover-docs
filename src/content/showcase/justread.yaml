@@ -21,7 +21,7 @@ author:
 links:
   - label: "Website"
     url: "https://justread.app"
-    type: "website"
+    type: "home"
   - label: "App Store"
     url: "https://apps.apple.com/app/id6757948605"
     type: "store"

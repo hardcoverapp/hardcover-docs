@@ -18,7 +18,7 @@ author:
 links:
   - label: "Website"
     url: "https://lastread.app/"
-    type: "website"
+    type: "home"
   - label: "GitHub"
     url: "https://github.com/merlijntishauser/lastread"
     type: "github"

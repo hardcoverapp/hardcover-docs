@@ -22,7 +22,7 @@ author:
 links:
   - label: "Website"
     url: "https://readest.com"
-    type: "website"
+    type: "home"
   - label: "GitHub"
     url: "https://github.com/readest/readest"
     type: "github"

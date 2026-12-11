@@ -4,10 +4,15 @@ export interface ShowcaseAuthor {
   hardcover?: string;
 }
 
+/** `store` and `social` links get their service's logo from the URL; see `linkService`. */
+export const LINK_TYPES = [
+  'home', 'github', 'store', 'social', 'docs', 'demo', 'blog', 'article', 'news', 'website',
+] as const;
+
 export interface ShowcaseLink {
   label: string;
   url: string;
-  type: 'website' | 'github' | 'store' | 'docs' | 'demo';
+  type: typeof LINK_TYPES[number];
 }
 
 export interface ShowcaseScreenshot {
@@ -105,11 +110,3 @@ export type Feature = typeof FEATURES[number];
 export const CONNECTIONS = ['api', 'sdk', 'oauth', 'pat', 'export'] as const;
 
 export type Connection = typeof CONNECTIONS[number];
-
-export const LINK_TYPE_ICONS: Record<ShowcaseLink['type'], string> = {
-  website: '🌐',
-  github: '',
-  store: '📦',
-  docs: '📄',
-  demo: '▶️',
-};

@@ -27,7 +27,7 @@ links:
     type: "github"
   - label: "Website"
     url: "https://hardcover.benjuntilla.com"
-    type: "website"
+    type: "home"
 
 categories:
   - "Integration"

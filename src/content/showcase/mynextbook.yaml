@@ -19,7 +19,7 @@ author:
 links:
   - label: "Website"
     url: "https://mynextbook.ai"
-    type: "website"
+    type: "home"
 
 categories:
   - "Web App"
