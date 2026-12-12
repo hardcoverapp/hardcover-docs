@@ -1,0 +1,75 @@
+name: "AwardSeason"
+slug: "awardseason"
+summary: "Awards and best-of lists for film, TV, books and restaurants, with your reading kept on Hardcover"
+description: |
+  AwardSeason is a checklist for everything the awards and best-of lists recognise, across film, TV, books and restaurants: the Oscars and the Emmys, the Booker and the Pulitzer, the New York Times' 100 Best Books of the 21st Century, the Michelin Guide. Tick off what you've seen, read or eaten, see how far through each list you are, and run prediction pools with friends on awards night.
+
+  Books are one part of that, and your reading stays on Hardcover. There's no library to move: sign in with Hardcover and your shelves come with you, and every book you tick off on AwardSeason lands back on Hardcover. Rating, reviewing and tracking your reading all stay on Hardcover. AwardSeason adds the prizes and lists around them.
+
+  Your Hardcover shelves, kept in step:
+  - Sign in with Hardcover, with no API token to paste
+  - Read, Currently Reading and Want to Read sync both ways. A change on AwardSeason goes to Hardcover at once, and Hardcover's changes come in every hour or when you tap Sync now
+  - Removals sync too, but a book you've rated, reviewed, marked DNF or ignored on Hardcover is never deleted there, and it's checked again on Hardcover right before any delete
+  - Several Hardcover editions of the same book count as one book
+  - One tap adds the books you only have on AwardSeason to your Hardcover library
+  - Works on the web and in the iPhone and iPad app
+
+  Books on AwardSeason:
+  - 13 prizes going back to 1918, including the Booker, National Book Award, Pulitzer, Hugo, Nebula, Women's Prize and Edgar
+  - Lists like 1001 Books You Must Read Before You Die and NPR's reader polls
+  - Covers, descriptions and genres (from Hardcover readers' tags) for more than 15,000 books, and every book page links to the book on Hardcover
+
+  AwardSeason only reads and writes your own Hardcover library, never other readers' data.
+
+author:
+  name: "Mike Kolarik"
+  github: "koalarick"
+  hardcover: "koalarick"
+
+links:
+  - label: "Website"
+    url: "https://awardseason.fun"
+    type: "home"
+  - label: "App Store"
+    url: "https://apps.apple.com/us/app/awardseason-film-tv-awards/id6832098280"
+    type: "store"
+
+categories:
+  - "Web App"
+  - "Mobile App"
+  - "Integration"
+
+platforms:
+  - "web"
+  - "ios"
+  - "ipados"
+
+features:
+  - "two-way-sync"
+  - "progress-sync"
+  - "library-sync"
+  - "lists"
+  - "metadata"
+
+connects:
+  - "api"
+  - "oauth"
+
+screenshots:
+  - src: "/showcase/awardseason/01-progress-cards.webp"
+    alt: "Share cards for the 98th Academy Awards and the New York Times' 100 Best Books of the 21st Century, showing what's been seen and read and a tier for each"
+  - src: "/showcase/awardseason/02-hardcover-sync.webp"
+    alt: "A book page with its Hardcover cover, description, genres and a Hardcover link, beside the Hardcover panel: connected, synced 10 minutes ago, 346 books on Hardcover shelves"
+  - src: "/showcase/awardseason/03-prize-checklist.webp"
+    alt: "The 2026-27 checklist with Film, TV, Books and Restaurants tabs, on Books: National Book Award and Booker Prize winners and shortlisted books"
+
+tags:
+  - "typescript"
+  - "react"
+  - "capacitor"
+  - "postgres"
+
+dateAdded: 2026-12-12
+dateUpdated: 2026-12-12
+
+featured: false
