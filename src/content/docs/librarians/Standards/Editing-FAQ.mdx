@@ -8,7 +8,6 @@ banner:
     content: "🚧 Mind your step, this page is a work in progress."
 ---
 
-import FlagButton from "@/components/FlagButton.astro";
 
 *This page answers common editing questions about adding books, merging duplicates, and handling edition-specific issues on Hardcover.*
 
@@ -19,7 +18,7 @@ If you search for a book and don’t see it in the results, head over to the Add
 If this book doesn’t have an ISBN and isn’t on Goodreads, then you can head over to the New Edition form. This will create a new Book with this as the one new edition for it. When librarians add books using this form they’ll show up for everyone right away. When guests and non-librarians add books using this form they’ll have a “user added” boolean added to that book behind the scenes that prevents it from showing up in search.
 
 ### How do I merge books?
-On the book page, click the <FlagButton /> dropdown and select `Mark as Duplicate`. This will open up a modal (or an overlay on mobile) that allows you to search for and select which book the current book is a duplicate of. Select that book and click button to mark it as a duplicate.
+On the book page, click the **Manage** button and select `Flag as duplicate`. This will open up a modal (or an overlay on mobile) that allows you to search for and select which book the current book is a duplicate of. Select that book and click button to mark it as a duplicate.
 
 If your access level is greater than the impact of the merge, it’ll be merged immediately. If you try to merge a popular book into another book, the merge will be sent to an admin to double check before being run. Once it’s run you’ll receive a notification.
 
