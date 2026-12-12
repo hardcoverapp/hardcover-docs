@@ -8,10 +8,10 @@ description: |
 
   Your Hardcover shelves, kept in step:
   - Sign in with Hardcover, with no API token to paste
-  - Read, Currently Reading and Want to Read sync both ways. A change on AwardSeason goes to Hardcover at once, and Hardcover's changes come in every hour or when you tap Sync now
-  - Removals sync too, but a book you've rated, reviewed, marked DNF or ignored on Hardcover is never deleted there, and it's checked again on Hardcover right before any delete
+  - Read, Currently Reading and Want to Read come in from Hardcover every hour (or when you tap Sync now), removals included
+  - Going the other way, AwardSeason only ever adds to Hardcover. A book you tick off goes over right away with its finish date, and books only move forward (Want to Read, Currently Reading, Read). It never removes a book, moves one back, touches a DNF or changes a date you've set
+  - If you import Goodreads into AwardSeason, those books stay off Hardcover unless you choose to add them. Hardcover's own Goodreads import brings your ratings and read dates better
   - Several Hardcover editions of the same book count as one book
-  - One tap adds the books you only have on AwardSeason to your Hardcover library
   - Works on the web and in the iPhone and iPad app
 
   Books on AwardSeason:
