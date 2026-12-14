@@ -12,6 +12,34 @@ Changes to `@hardcover/sdk`, newest first. The format follows
 [Semantic Versioning](https://semver.org/). Before 1.0, a minor version (0.2.0)
 may rename or remove things; each one is listed here with what to change.
 
+## 0.1.3 - Unreleased
+
+### Added
+
+- **`books.growth({ window, limit, offset })`.** The fastest growing books over
+  a rolling `"week"`, `"month"` or `"year"`, ranked by Hardcover. Each entry
+  has its book, the readers gained, the counts at the start and now, and the
+  daily history. `since` and `asOf` give the days the ranking covers. At most
+  100 per call; page on with `offset`. Scopes: `read:catalog`.
+
+  ```ts
+  const { items, since, asOf } = await hc.books.growth({ window: "week", limit: 10 });
+  for (const g of items) console.log(g.book.title, `+${g.gained}`);
+  ```
+
+### Fixed
+
+- **`client.rateLimit.daily` is left out when there's no daily budget.** With
+  only the older `X-RateLimit-*` headers, it was an empty object. Hardcover
+  now leaves the daily headers out for apps whose requests don't count
+  against a daily budget, so check for `daily` before reading it.
+
+### Changed
+
+- API snapshot refreshed from production. New fields come with the types,
+  e.g. `editions.no_isbn` and `images.frame_count`; nothing the SDK sends
+  changed.
+
 ## 0.1.2 - 2026-12-03
 
 ### Breaking

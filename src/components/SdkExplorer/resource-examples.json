@@ -23,6 +23,7 @@
       { "file": "books", "fn": "trendingAndBatches", "title": "Trending books, fetched in one batch" },
       { "file": "books", "fn": "trendingOnePerSeries", "title": "Trending, one book per series" },
       { "file": "books", "fn": "newReleases", "title": "New releases" },
+      { "file": "books", "fn": "fastestGrowing", "title": "Fastest growing books" },
       { "file": "social", "fn": "friendsWhoReadIt", "title": "Friends who read it" }
     ],
     "authors": [

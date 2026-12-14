@@ -1,5 +1,5 @@
 /**
- * Book details, editions, similar books, trending and new releases. Catalog reads need `read:catalog`.
+ * Book details, editions, similar books, trending, growth and new releases. Catalog reads need `read:catalog`.
  */
 import { HardcoverClient } from "@hardcover/sdk";
 
@@ -70,4 +70,15 @@ export async function newReleases(hc: HardcoverClient) {
   // Books first released this week, most readers first. Dates are inclusive.
   const { items } = await hc.books.released({ from: "2026-10-12", to: "2026-10-18", limit: 10 });
   for (const b of items) console.log(b.releaseYear, b.title, b.usersCount);
+}
+
+export async function fastestGrowing(hc: HardcoverClient) {
+  // Readers gained over the last 7 days, ranked by the server. `since` and
+  // `asOf` are the days the ranking covers.
+  const { items, since, asOf } = await hc.books.growth({ window: "week", limit: 10 });
+  console.log(`Growth from ${since} to ${asOf}`);
+
+  for (const g of items) {
+    console.log(g.book.title, `+${g.gained}`, `${g.startCount} → ${g.currentCount}`);
+  }
 }
