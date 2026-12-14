@@ -1,0 +1,85 @@
+name: "Heliograph"
+slug: "heliograph"
+summary: "One update. Every bookshelf. Syncs Hardcover to Goodreads, StoryGraph, Fable and more"
+description: |
+  **Keep your reading on Hardcover, and let the other services keep up by themselves.**
+
+  Heliograph is a free, open source app you run yourself with Docker. It watches your Hardcover library and copies what changes to Goodreads, StoryGraph, Fable, Pagebound and LibraryThing, as far as each one allows.
+
+  What it syncs:
+  - Status, progress, ratings, reviews, start and finish dates, owned books and favorites
+  - Books are matched by ISBN, then by title and author, in your language and format. When it isn't sure, it asks
+  - Hardcover is the source: syncing only reads it
+  - Every service starts off, and you can preview an import before anything is sent
+
+  What else it does:
+  - A health check compares each service with Hardcover and puts right what you pick
+  - Daily backups of your Hardcover library, which you can download as JSON or CSV
+  - A library checkup that finds likely mistakes, like a finish date before the start
+  - Your Hardcover goal, reading stats, and a year in books with cards to share
+  - The next book in each series you're reading, similar books, and a release calendar
+  - Alerts on your phone or by email when something needs you
+
+  Sign in with Hardcover, or paste an API key. It installs on your phone as a web app, and several people can share one server, each with their own accounts.
+
+  Heliograph's code is written largely by Claude Code, an AI coding tool. Commits made with it say so. Automated tests run on every change, and the code is open for anyone to check. The app itself uses no AI and sends your reading data to no AI service.
+
+author:
+  name: "Clark Lindsay"
+  github: "ClarkLindsay"
+  hardcover: "clindsay"
+
+links:
+  - label: "GitHub"
+    url: "https://github.com/ClarkLindsay/heliograph"
+    type: "github"
+  - label: "Wiki"
+    url: "https://github.com/ClarkLindsay/heliograph/wiki"
+    type: "docs"
+
+categories:
+  - "Web App"
+  - "Integration"
+  - "Automation"
+
+platforms:
+  - "web"
+  - "self-hosted"
+
+features:
+  - "library-sync"
+  - "import"
+  - "reading-stats"
+  - "goals"
+  - "reviews"
+  - "lists"
+  - "recommendations"
+  - "release-tracking"
+  - "metadata"
+
+connects:
+  - "api"
+  - "oauth"
+  - "pat"
+
+screenshots:
+  - src: "/showcase/heliograph/01-books.webp"
+    alt: "Your Hardcover library with each book's status, progress or rating, and the services it's synced to"
+  - src: "/showcase/heliograph/02-home.webp"
+    alt: "Home: Goodreads, StoryGraph, Fable, Pagebound and LibraryThing linked to Hardcover, above what you're currently reading"
+  - src: "/showcase/heliograph/03-reading.webp"
+    alt: "Reading: your Hardcover goal with pace, and stats for the year with books finished by month"
+  - src: "/showcase/heliograph/04-book.webp"
+    alt: "A book's sync status on each service, with buttons to find an edition, push, unlink or skip it"
+
+tags:
+  - "python"
+  - "docker"
+  - "goodreads"
+  - "storygraph"
+  - "open-source"
+
+dateAdded: 2026-12-14
+dateUpdated: 2026-12-14
+
+featured: false
