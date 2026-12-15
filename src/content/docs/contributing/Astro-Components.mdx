@@ -9,7 +9,7 @@ import GraphQLExplorer from '@/components/GraphQLExplorer/GraphQLExplorer.astro'
 import ImageComponent from '@/components/ImageComponent.astro';
 import SchemaGraph from '@/components/SchemaGraph/SchemaGraph.astro';
 import DocSectionIndex from '@/components/DocSectionIndex.astro';
-import FlagButton from '@/components/FlagButton.astro';
+import ManageButton from '@/components/ManageButton.astro';
 import ApiPath from '@/components/ApiPath.astro';
 import SocialIcons from '@/components/SocialIcons.astro';
 
@@ -149,14 +149,14 @@ import DocSectionIndex from '@/components/DocSectionIndex.astro';
 
 <DocSectionIndex prefix="librarians/standards" />
 
-### Flag Button
+### Manage Button
 
 Displays an inline "Manage" chip that matches the Manage button on Hardcover (previously the Flag button). Use it in librarian guides when telling readers to click that button.
 
 **Import Path:**
 
 ```js
-import FlagButton from '@/components/FlagButton.astro';
+import ManageButton from '@/components/ManageButton.astro';
 ```
 
 **Parameters:**
@@ -166,12 +166,12 @@ import FlagButton from '@/components/FlagButton.astro';
 **Usage:**
 
 ```mdx
-Click the <FlagButton /> button and select `Flag as duplicate` from its menu.
-On an edition row, click the <FlagButton collapsed /> button.
+Click the <ManageButton /> button and select `Flag as duplicate` from its menu.
+On an edition row, click the <ManageButton collapsed /> button.
 ```
 
-Click the <FlagButton /> button and select `Flag as duplicate` from its menu.
-On an edition row, click the <FlagButton collapsed /> button.
+Click the <ManageButton /> button and select `Flag as duplicate` from its menu.
+On an edition row, click the <ManageButton collapsed /> button.
 
 ### API Path
 
