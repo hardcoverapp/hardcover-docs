@@ -83,3 +83,8 @@ dateAdded: 2026-12-14
 dateUpdated: 2026-12-14
 
 featured: false
+
+stats:
+  githubStars: 1
+  starsUpdated: "2026-12-15"
+  lastPushed: "2026-12-14"
