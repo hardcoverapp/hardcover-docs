@@ -151,7 +151,7 @@ import DocSectionIndex from '@/components/DocSectionIndex.astro';
 
 ### Flag Button
 
-Displays an inline "Flag" chip that matches the flag button on Hardcover. Use it in librarian guides when telling readers to click that button.
+Displays an inline "Manage" chip that matches the Manage button on Hardcover (previously the Flag button). Use it in librarian guides when telling readers to click that button.
 
 **Import Path:**
 
@@ -161,15 +161,17 @@ import FlagButton from '@/components/FlagButton.astro';
 
 **Parameters:**
 
-None.
+- `collapsed` (optional, boolean): show the collapsed "⋯" form used on edition rows instead of the text form.
 
 **Usage:**
 
 ```mdx
-Click the <FlagButton /> button and select `Flag as Duplicate` from its menu.
+Click the <FlagButton /> button and select `Flag as duplicate` from its menu.
+On an edition row, click the <FlagButton collapsed /> button.
 ```
 
-Click the <FlagButton /> button and select `Flag as Duplicate` from its menu.
+Click the <FlagButton /> button and select `Flag as duplicate` from its menu.
+On an edition row, click the <FlagButton collapsed /> button.
 
 ### API Path
 
