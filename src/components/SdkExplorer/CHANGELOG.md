@@ -5,7 +5,7 @@ Changes to `@hardcover/sdk`, newest first. The format follows
 [Semantic Versioning](https://semver.org/). Before 1.0, a minor version (0.2.0)
 may rename or remove things; each one is listed here with what to change.
 
-## 0.1.3 - Unreleased
+## 0.1.3 - 2026-12-17
 
 ### Added
 
