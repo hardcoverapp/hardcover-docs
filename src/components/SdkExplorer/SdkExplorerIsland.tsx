@@ -15,6 +15,7 @@ import { buildArgs, exampleValues, InputError, type Values } from "./lib/args";
 import { ScopePill } from "@/components/ScopePill/ScopePill";
 import { findMethod, type Param } from "./lib/catalog";
 import { snippet } from "./lib/codegen";
+import { tokenize } from "./lib/highlight";
 import { call, type Outcome } from "./lib/run";
 import "./SdkExplorer.css";
 
@@ -121,6 +122,7 @@ export const SdkExplorerIsland = ({ method: id, version, values: overrides, comp
   const { resource, method } = found;
   const preview = method.writes;
   const code = snippet(resource, method.name, built.args).code;
+  const tokens = useMemo(() => tokenize(code), [code]);
 
   const set = (path: string, value: string | boolean) => {
     touched.current.add(path);
@@ -232,7 +234,11 @@ export const SdkExplorerIsland = ({ method: id, version, values: overrides, comp
             </button>
           </div>
           <pre tabIndex={0} aria-label="Example usage for this call">
-            <code>{code}</code>
+            <code>
+              {tokens.map((token, index) =>
+                token.kind === "plain" ? token.text : <span key={index} className={`sdkx-tok-${token.kind}`}>{token.text}</span>,
+              )}
+            </code>
           </pre>
         </div>
       </div>

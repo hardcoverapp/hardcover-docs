@@ -290,10 +290,25 @@
 
 /* Code ---------------------------------------------------------------- */
 
+/* Follows the site's light or dark setting like the other code blocks. Token
+   colors are the ones Starlight's Night Owl themes end up with on the built
+   pages (after its contrast adjustment), dark first and light below. */
 .sdkx-code {
+    --sdkx-code-bg: var(--hc-code-bg);
+    --sdkx-code-fg: #d6deeb;
+    --sdkx-code-rule: rgba(230, 227, 245, 0.12);
+    --sdkx-code-button: rgba(230, 227, 245, 0.25);
+    --sdkx-tok-keyword: #c792ea;
+    --sdkx-tok-string: #ecc48d;
+    --sdkx-tok-number: #f78c6c;
+    --sdkx-tok-comment: #919f9f;
+    --sdkx-tok-function: #82aaff;
+    --sdkx-tok-property: #faf39f;
+    --sdkx-tok-member: #7fdbca;
+
     border-radius: 10px;
-    background: var(--hc-code-bg);
-    color: var(--hc-code-fg);
+    background: var(--sdkx-code-bg);
+    color: var(--sdkx-code-fg);
     overflow: hidden;
     display: grid;
     align-content: start;
@@ -308,14 +323,14 @@
     font-weight: 600;
     letter-spacing: 0.04em;
     text-transform: uppercase;
-    color: var(--hc-code-fg);
-    border-bottom: 1px solid rgba(230, 227, 245, 0.12);
+    color: var(--sdkx-code-fg);
+    border-bottom: 1px solid var(--sdkx-code-rule);
 }
 
 .sdkx-code-head button {
     background: transparent;
-    color: var(--hc-code-fg);
-    border-color: rgba(230, 227, 245, 0.25);
+    color: var(--sdkx-code-fg);
+    border-color: var(--sdkx-code-button);
     text-transform: none;
     letter-spacing: 0;
 }
@@ -328,6 +343,45 @@
     overflow-x: auto;
     background: none;
     color: inherit;
+}
+
+:root[data-theme='light'] .sdkx-code {
+    --sdkx-code-bg: #f6f7f9;
+    --sdkx-code-fg: #403f53;
+    --sdkx-code-rule: var(--hc-rule);
+    --sdkx-code-button: var(--hc-rule);
+    --sdkx-tok-keyword: #8844ae;
+    --sdkx-tok-string: #984e4d;
+    --sdkx-tok-number: #aa0982;
+    --sdkx-tok-comment: #5d6376;
+    --sdkx-tok-function: #3b61b0;
+    --sdkx-tok-property: #111111;
+    --sdkx-tok-member: #096e72;
+}
+
+.sdkx-tok-keyword,
+.sdkx-tok-operator,
+.sdkx-tok-key {
+    color: var(--sdkx-tok-keyword);
+}
+.sdkx-tok-string {
+    color: var(--sdkx-tok-string);
+}
+.sdkx-tok-number {
+    color: var(--sdkx-tok-number);
+}
+.sdkx-tok-comment {
+    color: var(--sdkx-tok-comment);
+}
+.sdkx-tok-function,
+.sdkx-tok-constant {
+    color: var(--sdkx-tok-function);
+}
+.sdkx-tok-property {
+    color: var(--sdkx-tok-property);
+}
+.sdkx-tok-member {
+    color: var(--sdkx-tok-member);
 }
 
 /* Results --------------------------------------------------------------- */
