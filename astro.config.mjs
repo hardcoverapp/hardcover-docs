@@ -8,8 +8,10 @@ import {URLS} from './src/Consts';
 import {useTranslation} from './src/lib/utils'
 import {SOCIAL_LINKS} from './src/lib/social';
 import rehypeExternalLinks from './src/plugins/rehype-external-links.mjs';
+import remarkExcerpt from './src/plugins/remark-excerpt.mjs';
 import {unified} from '@astrojs/markdown-remark';
 import {readdirSync} from 'node:fs';
+import {fileURLToPath} from 'node:url';
 import {prereleaseLabel} from './src/components/SdkExplorer/lib/releases';
 
 // The one host whose traffic is real. Everything else — preview builds, the
@@ -32,6 +34,31 @@ function sdkVersions(language) {
 }
 
 // https://astro.build/config
+// Starlight's locales, also handed to the Excerpt plugin so a translated page
+// excerpts the same locale's copy of the source when there is one.
+const LOCALES = {
+        // 'es': {
+        //     label: useTranslation('lang.label', 'es'),
+        //     lang: useTranslation('lang.code', 'es'),
+        // },
+        // 'fr': {
+        //     label: useTranslation('lang.label', 'fr'),
+        //     lang: useTranslation('lang.code', 'fr')
+        // },
+        // 'it': {
+        //     label: useTranslation('lang.label', 'it'),
+        //     lang: useTranslation('lang.code', 'it')
+        // },
+        // 'pl': {
+        //     label: useTranslation('lang.label', 'pl'),
+        //     lang: useTranslation('lang.code', 'pl')
+        // },
+        root: {
+            label: useTranslation('lang.label', 'en'),
+            lang: useTranslation('lang.code', 'en')
+        },
+    };
+
 export default defineConfig({
     favicon: './src/assets/hardcover.svg',
     integrations: [starlight({
@@ -120,28 +147,7 @@ export default defineConfig({
             },
         ],
         lastUpdated: true,
-        locales: {
-            // 'es': {
-            //     label: useTranslation('lang.label', 'es'),
-            //     lang: useTranslation('lang.code', 'es'),
-            // },
-            // 'fr': {
-            //     label: useTranslation('lang.label', 'fr'),
-            //     lang: useTranslation('lang.code', 'fr')
-            // },
-            // 'it': {
-            //     label: useTranslation('lang.label', 'it'),
-            //     lang: useTranslation('lang.code', 'it')
-            // },
-            // 'pl': {
-            //     label: useTranslation('lang.label', 'pl'),
-            //     lang: useTranslation('lang.code', 'pl')
-            // },
-            root: {
-                label: useTranslation('lang.label', 'en'),
-                lang: useTranslation('lang.code', 'en')
-            },
-        },
+        locales: LOCALES,
         logo: {
             src: './src/assets/hardcover.svg'
         },
@@ -383,6 +389,11 @@ export default defineConfig({
         // working; `markdown.rehypePlugins` on its own is deprecated and, since
         // astro 7.1.x, fails the build outright.
         processor: unified({
+            // <Excerpt> shows part of another page here instead of a copy of it.
+            remarkPlugins: [[remarkExcerpt, {
+                contentDir: fileURLToPath(new URL('./src/content/docs', import.meta.url)),
+                locales: Object.keys(LOCALES).filter((locale) => locale !== 'root'),
+            }]],
             // Off-site links in prose open in a new tab; markdown has no syntax for it.
             rehypePlugins: [[rehypeExternalLinks, {site: URLS.DOCS}]],
         }),
