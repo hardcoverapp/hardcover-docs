@@ -27,13 +27,18 @@
     "api": {
       "title": "API Docs",
       "gettingStarted": "Getting Started",
+      "faq": "FAQ",
+      "authentication": "Authentication",
       "oauth": "OAuth",
       "oauthGuides": "OAuth Guides",
       "guides": "Guides",
       "schemas": "Schemas",
       "actions": "Actions & Scopes",
       "atproto": "ATProto Book Lexicon",
-      "patLinkBuilder": "PAT Link Builder"
+      "patLinkBuilder": "PAT Link Builder",
+      "reference": "Reference",
+      "limits": "Limits",
+      "errors": "Errors"
     },
     "sdk": {
       "title": "SDKs",

@@ -177,25 +177,57 @@ export default defineConfig({
                         }
                     },
                     {
-                        label: useTranslation('sidebar.api.oauth', 'en'),
-                        slug: 'api/oauth',
+                        label: useTranslation('sidebar.api.faq', 'en'),
+                        slug: 'api/faq',
                         translations: {
-                            es: useTranslation('sidebar.api.oauth', 'es'),
-                            fr: useTranslation('sidebar.api.oauth', 'fr'),
-                            it: useTranslation('sidebar.api.oauth', 'it'),
-                            pl: useTranslation('sidebar.api.oauth', 'pl')
+                            es: useTranslation('sidebar.api.faq', 'es'),
+                            fr: useTranslation('sidebar.api.faq', 'fr'),
+                            it: useTranslation('sidebar.api.faq', 'it'),
+                            pl: useTranslation('sidebar.api.faq', 'pl')
                         }
                     },
                     {
-                        label: useTranslation('sidebar.api.oauthGuides', 'en'),
+                        label: useTranslation('sidebar.api.authentication', 'en'),
                         translations: {
-                            es: useTranslation('sidebar.api.oauthGuides', 'es'),
-                            fr: useTranslation('sidebar.api.oauthGuides', 'fr'),
-                            it: useTranslation('sidebar.api.oauthGuides', 'it'),
-                            pl: useTranslation('sidebar.api.oauthGuides', 'pl')
+                            es: useTranslation('sidebar.api.authentication', 'es'),
+                            fr: useTranslation('sidebar.api.authentication', 'fr'),
+                            it: useTranslation('sidebar.api.authentication', 'it'),
+                            pl: useTranslation('sidebar.api.authentication', 'pl')
                         },
                         collapsed: true,
-                        items: [{ autogenerate: {directory: 'api/OAuth'} }],
+                        items: [
+                            {
+                                label: useTranslation('sidebar.api.oauth', 'en'),
+                                slug: 'api/oauth',
+                                translations: {
+                                    es: useTranslation('sidebar.api.oauth', 'es'),
+                                    fr: useTranslation('sidebar.api.oauth', 'fr'),
+                                    it: useTranslation('sidebar.api.oauth', 'it'),
+                                    pl: useTranslation('sidebar.api.oauth', 'pl')
+                                }
+                            },
+                            {
+                                label: useTranslation('sidebar.api.oauthGuides', 'en'),
+                                translations: {
+                                    es: useTranslation('sidebar.api.oauthGuides', 'es'),
+                                    fr: useTranslation('sidebar.api.oauthGuides', 'fr'),
+                                    it: useTranslation('sidebar.api.oauthGuides', 'it'),
+                                    pl: useTranslation('sidebar.api.oauthGuides', 'pl')
+                                },
+                                collapsed: true,
+                                items: [{ autogenerate: {directory: 'api/OAuth'} }],
+                            },
+                            {
+                                label: useTranslation('sidebar.api.patLinkBuilder', 'en'),
+                                slug: 'api/pat-link-builder',
+                                translations: {
+                                    es: useTranslation('sidebar.api.patLinkBuilder', 'es'),
+                                    fr: useTranslation('sidebar.api.patLinkBuilder', 'fr'),
+                                    it: useTranslation('sidebar.api.patLinkBuilder', 'it'),
+                                    pl: useTranslation('sidebar.api.patLinkBuilder', 'pl')
+                                }
+                            }
+                        ],
                     },
                     {
                         label: useTranslation('sidebar.api.guides', 'en'),
@@ -209,39 +241,61 @@ export default defineConfig({
                         items: [{ autogenerate: {directory: 'api/guides'} }],
                     },
                     {
-                        label: useTranslation('sidebar.api.schemas', 'en'),
+                        label: useTranslation('sidebar.api.reference', 'en'),
                         translations: {
-                            es: useTranslation('sidebar.api.schemas', 'es'),
-                            fr: useTranslation('sidebar.api.schemas', 'fr'),
-                            it: useTranslation('sidebar.api.schemas', 'it'),
-                            pl: useTranslation('sidebar.api.schemas', 'pl')
+                            es: useTranslation('sidebar.api.reference', 'es'),
+                            fr: useTranslation('sidebar.api.reference', 'fr'),
+                            it: useTranslation('sidebar.api.reference', 'it'),
+                            pl: useTranslation('sidebar.api.reference', 'pl')
                         },
                         collapsed: true,
-                        items: [{ autogenerate: {directory: 'api/GraphQL/Schemas'} }],
-                    },
-                    {
-                        label: useTranslation('sidebar.api.actions', 'en'),
-                        slug: 'api/graphql/actions',
-                        translations: {
-                            es: useTranslation('sidebar.api.actions', 'es'),
-                            fr: useTranslation('sidebar.api.actions', 'fr'),
-                            it: useTranslation('sidebar.api.actions', 'it'),
-                            pl: useTranslation('sidebar.api.actions', 'pl')
-                        }
-                    },
-                    {
-                        label: useTranslation('sidebar.api.atproto', 'en'),
-                        slug: 'api/atproto',
-                    },
-                    {
-                        label: useTranslation('sidebar.api.patLinkBuilder', 'en'),
-                        slug: 'api/pat-link-builder',
-                        translations: {
-                            es: useTranslation('sidebar.api.patLinkBuilder', 'es'),
-                            fr: useTranslation('sidebar.api.patLinkBuilder', 'fr'),
-                            it: useTranslation('sidebar.api.patLinkBuilder', 'it'),
-                            pl: useTranslation('sidebar.api.patLinkBuilder', 'pl')
-                        }
+                        items: [
+                            {
+                                label: useTranslation('sidebar.api.limits', 'en'),
+                                slug: 'api/limits',
+                                translations: {
+                                    es: useTranslation('sidebar.api.limits', 'es'),
+                                    fr: useTranslation('sidebar.api.limits', 'fr'),
+                                    it: useTranslation('sidebar.api.limits', 'it'),
+                                    pl: useTranslation('sidebar.api.limits', 'pl')
+                                }
+                            },
+                            {
+                                label: useTranslation('sidebar.api.errors', 'en'),
+                                slug: 'api/errors',
+                                translations: {
+                                    es: useTranslation('sidebar.api.errors', 'es'),
+                                    fr: useTranslation('sidebar.api.errors', 'fr'),
+                                    it: useTranslation('sidebar.api.errors', 'it'),
+                                    pl: useTranslation('sidebar.api.errors', 'pl')
+                                }
+                            },
+                            {
+                                label: useTranslation('sidebar.api.actions', 'en'),
+                                slug: 'api/graphql/actions',
+                                translations: {
+                                    es: useTranslation('sidebar.api.actions', 'es'),
+                                    fr: useTranslation('sidebar.api.actions', 'fr'),
+                                    it: useTranslation('sidebar.api.actions', 'it'),
+                                    pl: useTranslation('sidebar.api.actions', 'pl')
+                                }
+                            },
+                            {
+                                label: useTranslation('sidebar.api.atproto', 'en'),
+                                slug: 'api/atproto',
+                            },
+                            {
+                                label: useTranslation('sidebar.api.schemas', 'en'),
+                                translations: {
+                                    es: useTranslation('sidebar.api.schemas', 'es'),
+                                    fr: useTranslation('sidebar.api.schemas', 'fr'),
+                                    it: useTranslation('sidebar.api.schemas', 'it'),
+                                    pl: useTranslation('sidebar.api.schemas', 'pl')
+                                },
+                                collapsed: true,
+                                items: [{ autogenerate: {directory: 'api/GraphQL/Schemas'} }],
+                            }
+                        ],
                     }
                 ]
             },
