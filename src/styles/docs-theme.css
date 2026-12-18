@@ -302,3 +302,10 @@
 :root[data-text-size='small'] { font-size: 87.5%; }
 :root[data-text-size='large'] { font-size: 112.5%; }
 :root[data-text-size='xlarge'] { font-size: 125%; }
+
+/* ── <Excerpt>: text shown from another page. It reads as part of this page;
+   only the credit line says where it lives. ──── */
+.sl-markdown-content .excerpt-credit {
+    font-size: 0.875rem;
+    color: var(--hc-ink-2);
+}

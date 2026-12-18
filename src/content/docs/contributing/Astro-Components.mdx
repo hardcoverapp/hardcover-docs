@@ -223,6 +223,43 @@ import SocialIcons from '@/components/SocialIcons.astro';
     <SocialIcons iconSize="20px" />
 </div>
 
+### Excerpt
+
+Shows part of another docs page, so the same text never has to be written twice. The text stays on the page that owns it; every other page that needs it shows an excerpt. Edits to the source show up everywhere on the next build.
+
+There is nothing to import: `Excerpt` is handled when the site builds, before the page renders.
+
+**Parameters:**
+
+- `src` - The path of the page to excerpt from, like `/api/getting-started`.
+- `section` - The id of a heading on that page. The excerpt is everything under that heading, up to the next heading at the same or a higher level.
+- `region` - Instead of `section`, the `id` of an `<ExcerptSource>` on that page. Use this for a paragraph or two that isn't a whole section.
+- `credit` - Defaults to `true`, which ends the excerpt with a "From" link to the source page and leaves the copy out of search, so search sends readers to the original. Set `credit={false}` for text that belongs equally to several peer pages, like the steps every OAuth guide shares.
+
+To mark a region on the source page, wrap it. The wrapper renders nothing on its own page:
+
+```mdx
+<ExcerptSource id="discovery">
+To do OAuth, the first thing you have to do is know where you have to call.
+</ExcerptSource>
+```
+
+**Usage:**
+
+```mdx
+<Excerpt src="/api/limits" section="query-limits" />
+
+<Excerpt src="/api/oauth/getting-started-spa" region="discovery" credit={false} />
+```
+
+<Excerpt src="/api/limits" section="query-limits" />
+
+Headings in an excerpt shift to sit under the heading it's placed after, and components in it (with their imports) come along and render in the current page's language.
+
+The build fails, with a message saying what to fix, when the page, section, or region doesn't exist, when a page excerpts itself (link to the section instead), when excerpted text contains another excerpt, or when the text uses something defined only on its own page, like an `export const` or `frontmatter`.
+
+In `astro dev`, pages that excerpt a source keep showing its old text until you restart the dev server. Astro only re-renders a page when its own file changes. Builds always use the current text.
+
 ## Limitations
 - Astro components are rendered on the server and do not have access to the browser's `window` or `document` objects.
 - Astro components do not support client-side state management or interactivity.

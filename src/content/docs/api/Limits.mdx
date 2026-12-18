@@ -1,0 +1,136 @@
+---
+title: Limits
+description: Rate limits for each plan, how requests are counted, query limits, and the most rows each query returns.
+category: reference
+layout: /src/layouts/documentation.astro
+---
+
+import {Aside} from "@astrojs/starlight/components";
+import { URLS, EMAILS } from "@/Consts";
+import PlanLimitTable from "@/components/Limits/PlanLimitTable.astro";
+import RowLimitTable from "@/components/Limits/RowLimitTable.astro";
+import { allRowLimits } from "@/data/rowLimits";
+
+## Rate Limits
+<ExcerptSource id="plans">
+We have three distinct rate limits, which are designed to make the API as useful as possible.
+
+- **Daily Limit** - You can see your Daily Limit, and your number of used requests, on your <a href={URLS.API_ACCOUNT_URL} target="_blank" rel="noreferrer noopener">API Access</a> page. Once you reach your Daily Limit, all requests will return a `429: Too Many Requests, try again later` error.
+- **Per Minute Limit** - How fast your per-minute rate refreshes.
+- **Burst Limit** - The size of your token bucket. You can fire off this many requests back-to-back before being throttled; it refills continuously at your Per Minute Limit.
+  - Each top-level field in a request costs one token, so a single request can contain at most as many top-level fields as your Burst Limit. Requests over it are rejected outright with a `403` (`request_exceeds_capacity`) rather than being rate-limited, because the bucket can never hold enough tokens. Split them into several requests.
+
+Here are our current rate limits.
+
+<PlanLimitTable />
+</ExcerptSource>
+
+These rate limits are intended to be plenty for the vast majority of use cases. If you're running a **project for the public good** (ex: the Hardcover bot in /r/suggestmeabook on Reddit to fetch book info) that uses Hardcover and would like to have your rate increased, please reach out to **{EMAILS.SUPPORT}** with information about your project, why you're requesting a rate increase and what limit you would like to request.
+
+If you're running a **commercial product** (or one that intends to be a commercial product in the future) that requires higher API limits, you're in luck! We're building that out right now. Look for that in the near future.
+
+Each top-level query within a GraphQL query counts as one request towards each of these limits (introspection fields such as `__typename` don't count). For example, this request would count as 2 requests towards your limit.
+
+```
+query Test {
+  me { username }
+  m2:me { name }
+}
+```
+
+The same query could be accomplished using a single query.
+
+```
+query Test {
+  me {
+    name
+    username
+  }
+}
+```
+
+A few more details on counting:
+
+- **Every request costs at least one**, even one made only of introspection fields.
+- **Aliases count separately.** `a: books(...)` and `b: books(...)` in one request cost two.
+- **Only top-level fields count.** Nested selections are free, however deep they go.
+- **Batched requests add up.** A batch (a JSON array of queries sent in one request) costs the total of all their top-level fields.
+- **Some fields are exempt** so tools that already batch them keep working. Today that's `insert_reading_journal`: a request of several journal entries costs one.
+
+<Aside>
+    Personal Access Tokens get double the burst capacity of legacy JWT-based authentication on the same plan. If you're still authenticating with a JWT, switching to a PAT (see [Getting an API Key](/api/getting-started/#getting-an-api-key)) is an easy way to raise your burst ceiling.
+</Aside>
+
+### Rate Limit Headers
+
+The API will always respond with rate limiting headers describing your current rate limit state, so you can back off proactively instead of waiting for a `429`.
+
+#### `RateLimit` headers
+- **`RateLimit-Policy`** - the limits that apply to your token, one entry per bucket:<br/>
+  `"Free";q=60;w=60;burst=10, "daily";q=5000;w=86400`
+  - `Free` - The plan name for this token
+  - `q` - quota (requests per window)
+  - `w` - window length, in seconds
+  - `burst` - max burst size for that bucket (only present on the per-minute bucket)
+- **`RateLimit`** - your current standing, in the same shape:<br/>
+  `"Free";r=8;t=0, "daily";r=4231;t=51234`
+  - `r` - requests remaining
+  - `t` - seconds until that bucket resets
+
+The per-minute window will always be 60 seconds, so the quota will be your Per Minute Limit or how many evenly spaced requests you can do in a minute, and the burst is your Burst Limit or how many requests you can do at once.
+
+So with the example policy above, you can make a quick 10 requests back to back before either having to switch to making 1 request per second, or waiting 10 seconds for your bucket to refill completely.
+
+<Aside type="tip">
+    Your plan's `r` is capped by your remaining daily requests, and once the daily limit is used up the plan entry is left out and only the `daily` entry is sent.
+
+    The `t` in the per-minute bucket is 0 while you have tokens left, and once it's empty it will be seconds until slots are available; for `daily` it is the time until the reset (midnight UTC). You can take the minimum of both values to know how long you have to wait until you can make your next request.
+</Aside>
+<Aside>
+    Curious why these headers look like `"Free";r=8;t=42`?<br/>
+    They follow the [IETF RateLimit header fields draft](https://datatracker.ietf.org/doc/draft-ietf-httpapi-ratelimit-headers/) - check it out if you want the full spec.
+</Aside>
+
+#### `X-RateLimit-*` headers (legacy)
+
+| Header | Description |
+| ------ | ----------- |
+| `X-RateLimit-Limit` | Your tier's burst capacity (e.g. 10 for Free, 15 for Supporter) |
+| `X-RateLimit-Remaining` | Requests remaining before you're throttled - the stricter of your burst and daily remaining |
+| `X-RateLimit-Reset` | Unix timestamp when your burst bucket refills |
+| `X-RateLimit-Daily-Limit` | Your plan's daily request cap |
+| `X-RateLimit-Daily-Remaining` | Requests remaining today |
+| `X-RateLimit-Daily-Reset` | Unix timestamp of your next daily reset (midnight UTC) |
+
+<Aside type="caution">
+    These headers are kept for backward compatibility and may be removed once the
+    `RateLimit`/`RateLimit-Policy` headers above are finalized as a published standard.
+
+    Build new integrations against those instead.
+</Aside>
+
+#### `Retry-After`
+
+When a request is throttled (`429`), the response also includes a `Retry-After` header with the number of seconds you have to wait before you can make another request.
+
+### OAuth Apps
+<Excerpt src="/api/oauth" section="rate-limits" />
+
+## Query Limits
+- The following queries are disabled:
+    - `_like`
+    - `_nlike`
+    - `_ilike`
+    - `_niregex`
+    - `_nregex`
+    - `_iregex`
+    - `_regex`
+    - `_nsimilar`
+    - `_similar`
+- Queries have a max timeout of 30 seconds.
+- Search queries have a max timeout of 2 seconds.
+
+## Row Limits
+Each query returns at most this many rows per request. A larger `limit` is cut to the cap without an error, so page through with `offset` until a page comes back short. Each resource's [schema page](/api/graphql/schemas) shows its own row.
+
+<RowLimitTable rows={allRowLimits()} />
