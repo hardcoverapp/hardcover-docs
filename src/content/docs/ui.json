@@ -412,6 +412,9 @@
     "scopes": {
       "required": "Scopes:",
       "readType": "Reading {type} needs"
+    },
+    "excerpt": {
+      "from": "From <page/>"
     }
   }
 }
