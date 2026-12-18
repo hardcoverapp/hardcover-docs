@@ -339,6 +339,12 @@
     "generated": true,
     "notes": "Real GraphQL enum; codegen owns it. Listed so SDK docs can link here."
   },
+  "BookGrowthWindow": {
+    "source": "api-snapshot/schema.graphql (enum BookGrowthWindow)",
+    "type": "string",
+    "generated": true,
+    "notes": "Real GraphQL enum; codegen owns it. Listed so SDK docs can link here."
+  },
   "Rating": {
     "type": "decimal",
     "min": 0.5,

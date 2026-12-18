@@ -2624,6 +2624,49 @@
           ]
         },
         {
+          "name": "growth",
+          "summary": "The fastest growing books over a rolling window, ranked by the server, each with its book and reader counts. At most 100 per call; page on with `offset`.",
+          "scopes": [
+            "read:catalog"
+          ],
+          "writes": false,
+          "destructive": false,
+          "returns": "BookGrowthPage",
+          "params": [
+            {
+              "name": "options",
+              "kind": "options",
+              "required": false,
+              "fields": [
+                {
+                  "name": "window",
+                  "kind": "literal",
+                  "label": "Window",
+                  "values": [
+                    "week",
+                    "month",
+                    "year"
+                  ],
+                  "example": "week"
+                },
+                {
+                  "name": "limit",
+                  "kind": "number",
+                  "label": "Limit",
+                  "example": 10,
+                  "max": 100,
+                  "hint": "Page size, 25 by default. At most 100: a larger one is sent as 100."
+                },
+                {
+                  "name": "offset",
+                  "kind": "number",
+                  "label": "Offset"
+                }
+              ]
+            }
+          ]
+        },
+        {
           "name": "similar",
           "summary": "Books like this one, most similar first: the site's \"Similar books\". Up to 100 in all; empty until the site has built the list (`updatedAt` is null).",
           "scopes": [

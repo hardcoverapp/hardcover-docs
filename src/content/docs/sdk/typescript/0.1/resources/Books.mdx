@@ -168,6 +168,23 @@ Trending books, in trending order. At most 100 per call; page on with `offset`.
 
 <SdkExplorer method="books.trending" version="0.1" compact />
 
+## growth
+
+`hc.books.growth(options?)`
+
+The fastest growing books over a rolling window, ranked by the server, each with its book and reader counts. At most 100 per call; page on with `offset`.
+
+**Scopes:** <ScopePill scope="read:catalog" />
+
+| Parameter | Type | Required | Notes |
+|---|---|---|---|
+| `options` | object |  | Only the fields you set are sent. |
+| `options.window` | "week" \\| "month" \\| "year" |  | Window |
+| `options.limit` | number |  | Page size, 25 by default. At most 100: a larger one is sent as 100. |
+| `options.offset` | number |  | Offset |
+
+<SdkExplorer method="books.growth" version="0.1" compact />
+
 ## similar
 
 `hc.books.similar(bookId, options?)`
@@ -216,6 +233,10 @@ From the SDK's own examples, which it type-checks on every change.
 ### New releases
 
 <SdkExample version="0.1" file="books" fn="newReleases" />
+
+### Fastest growing books
+
+<SdkExample version="0.1" file="books" fn="fastestGrowing" />
 
 ### Friends who read it
 
