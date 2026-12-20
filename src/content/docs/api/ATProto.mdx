@@ -1,0 +1,311 @@
+---
+title: ATProto Book Lexicon
+description: Use Hardcover as a book catalog from ATProto reading apps with the community.lexicon.media.book XRPC endpoints.
+category: guide
+layout: /src/layouts/documentation.astro
+---
+
+import {Aside} from "@astrojs/starlight/components";
+import { URLS } from "@/Consts";
+
+Hardcover serves the two `community.lexicon.media.book` XRPC procedures, so ATProto reading apps can use Hardcover as a book catalog:
+
+- [`resolveEditions`](#resolveeditions) looks up editions by an exact identifier, such as an ISBN.
+- [`searchEditions`](#searcheditions) searches by title and contributor, and returns one edition per book.
+
+Both are `POST` requests with a JSON body, and both return the same [response](#response).
+
+```
+POST https://api.hardcover.app/xrpc/community.lexicon.media.book.resolveEditions
+POST https://api.hardcover.app/xrpc/community.lexicon.media.book.searchEditions
+```
+
+<Aside type="note">
+    These are the only XRPC methods Hardcover serves. They read from the catalog; they don't write
+    records to a PDS or sign you in with an ATProto account.
+</Aside>
+
+## Authentication
+
+These endpoints take the same token as the GraphQL API, in the same header:
+
+```
+Authorization: Bearer <token>
+```
+
+You can use a Personal Access Token from your <a href={URLS.API_ACCOUNT_URL} target="_blank" rel="noreferrer noopener">API Access</a> page,
+or an [OAuth](/api/oauth) access token. See [Getting an API Key](/api/getting-started#getting-an-api-key) if you don't have one yet.
+
+The token needs the `read:catalog:search` [scope](/api/graphql/actions). `read:catalog` and `all` also cover it.
+
+<Aside type="caution">
+    There is no anonymous access. Other catalogs may serve these procedures without a token; Hardcover does not.
+</Aside>
+
+## Rate limits
+
+Every call costs one request from your normal API allowance, which is shared with the GraphQL API.
+The limits, the `RateLimit` headers on each response and the `Retry-After` header on a `429` are the same as
+described in [Rate Limits](/api/getting-started#rate-limits).
+
+## Trying it out
+
+The examples on this page use this shell helper. It needs `curl` and [`jq`](https://jqlang.org/).
+
+```bash
+export HC_TOKEN='...'   # your token, without the leading "Bearer "
+HC=https://api.hardcover.app/xrpc/community.lexicon.media.book
+
+xrpc() {  # usage: xrpc resolveEditions '<json>'
+  curl -sS -X POST "$HC.$1" \
+    -H "Authorization: Bearer $HC_TOKEN" \
+    -H 'Content-Type: application/json' \
+    -d "$2" | jq
+}
+```
+
+## Identifiers
+
+Both endpoints take identifiers in the same shape: an `issuer` that says what kind of identifier it is, and its `value`.
+
+```json
+{ "issuer": "isbn13", "value": "9780063005181" }
+```
+
+| Issuer             | Value                                                                              |
+| ------------------ | ---------------------------------------------------------------------------------- |
+| `isbn13`           | An ISBN-13. Hyphens and spaces are ignored.                                         |
+| `isbn10`           | An ISBN-10. Hyphens and spaces are ignored, and the check digit can be `x` or `X`.  |
+| `asin`             | An Amazon ASIN. Case-insensitive.                                                   |
+| `hardcover.app`    | A Hardcover edition ID.                                                             |
+| `openlibrary`      | An Open Library edition or work ID (`OL…M` or `OL…W`), as a bare ID, a path or a URL. |
+| `goodreads.com`    | A Goodreads ID: the number, or a slug that starts with it (`51934838-catherine-house`). |
+| `books.google.com` | A Google Books volume ID. Bare ID only, not a URL, and case-sensitive.              |
+
+Unknown issuers and malformed values are ignored. They are not errors, so a request whose identifiers
+are all unknown returns `200` with no items.
+
+<Aside type="note">
+    An Open Library work ID matches the editions of that book. The other issuers match specific editions.
+    Whichever issuer you look up by, the `identifiers` on a returned edition are only its Hardcover ID,
+    ISBN-13 and ASIN.
+</Aside>
+
+## resolveEditions
+
+Returns every edition that matches any of the identifiers you send, most-read first.
+
+| Field         | Required | Description                                                     |
+| ------------- | -------- | --------------------------------------------------------------- |
+| `identifiers` | Yes      | 1 to 100 [identifiers](#identifiers).                           |
+| `limit`       | No       | 1 to 100. Default 25.                                           |
+| `offset`      | No       | Default 0. `offset + limit` can be at most 1,000.               |
+
+```bash
+# ISBN-13
+xrpc resolveEditions '{"identifiers":[{"issuer":"isbn13","value":"978-0-06-300518-1"}]}'
+
+# ISBN-10
+xrpc resolveEditions '{"identifiers":[{"issuer":"isbn10","value":"0-439-68143-x"}]}'
+
+# ASIN
+xrpc resolveEditions '{"identifiers":[{"issuer":"asin","value":"b0cwlk34vy"}]}'
+
+# Hardcover edition ID
+xrpc resolveEditions '{"identifiers":[{"issuer":"hardcover.app","value":"31203121"}]}'
+
+# Open Library: a bare ID, a path or a full URL
+xrpc resolveEditions '{"identifiers":[{"issuer":"openlibrary","value":"OL28118630M"}]}'
+xrpc resolveEditions '{"identifiers":[{"issuer":"openlibrary","value":"https://openlibrary.org/books/OL7699829M"}]}'
+
+# Goodreads: a numeric ID, or a slug that starts with one
+xrpc resolveEditions '{"identifiers":[{"issuer":"goodreads.com","value":"1875"}]}'
+xrpc resolveEditions '{"identifiers":[{"issuer":"goodreads.com","value":"51934838-catherine-house"}]}'
+
+# Google Books volume ID
+xrpc resolveEditions '{"identifiers":[{"issuer":"books.google.com","value":"S6kizwEACAAJ"}]}'
+```
+
+You can send several identifiers at once. This returns three editions; the `librarything` identifier is ignored
+because it isn't a supported issuer.
+
+```bash
+xrpc resolveEditions '{"identifiers":[
+  {"issuer":"isbn13","value":"9780063005181"},
+  {"issuer":"hardcover.app","value":"31203121"},
+  {"issuer":"asin","value":"0140291156"},
+  {"issuer":"librarything","value":"12345"}
+]}'
+```
+
+## searchEditions
+
+Searches titles and contributors. Each book appears once, as its most-read matching edition.
+
+| Field         | Required | Description                                                               |
+| ------------- | -------- | ------------------------------------------------------------------------- |
+| `q`           | No       | Free text, searched over title and contributors.                          |
+| `title`       | No       | A title hint. On its own, it searches only titles.                        |
+| `author`      | No       | An author hint. On its own, it searches only contributor names.           |
+| `identifiers` | No       | Up to 100 [identifiers](#identifiers), as in `resolveEditions`.           |
+| `limit`       | No       | 1 to 100. Default 25.                                                     |
+| `offset`      | No       | Default 0. `offset + limit` can be at most 1,000.                         |
+
+At least one of `q`, `title`, `author` or `identifiers` is required. Together, `q`, `title` and `author` can be at most 500 characters.
+
+```bash
+# Free text over title and contributors
+xrpc searchEditions '{"q":"catherine house"}'
+
+# Title only
+xrpc searchEditions '{"title":"Viking Age Iceland"}'
+
+# Author only
+xrpc searchEditions '{"author":"Michael C. Grumley"}'
+
+# Title and author together
+xrpc searchEditions '{"title":"The Atom Station","author":"Halldór Laxness"}'
+
+# Free text with an author hint
+xrpc searchEditions '{"q":"rollback","author":"Grumley","limit":5}'
+
+# Non-Latin text works too
+xrpc searchEditions '{"q":"Момчето в снега"}'
+```
+
+### Identifiers and text together
+
+If you send identifiers and one of them matches, that result wins and the text is ignored.
+If none match, the request falls back to the text search.
+
+```bash
+# The ISBN matches, so this returns Whale Fall and ignores "catherine house"
+xrpc searchEditions '{"identifiers":[{"issuer":"isbn13","value":"9780593700914"}],"q":"catherine house"}'
+
+# The ISBN matches nothing, so this searches for the title instead
+xrpc searchEditions '{"identifiers":[{"issuer":"isbn13","value":"9780000000000"}],"title":"Whale Fall"}'
+```
+
+This is useful when you have an ISBN that may not be in Hardcover yet, and a title to fall back on.
+
+## Response
+
+Both endpoints return the same shape.
+
+| Field     | Description                                                        |
+| --------- | ------------------------------------------------------------------ |
+| `items`   | The editions on this page.                                         |
+| `hasMore` | `true` if there are more results after this page.                  |
+| `total`   | The total number of matches. For `searchEditions`, this counts books. |
+
+To page through results, raise `offset` by `limit` until `hasMore` is `false`.
+
+```bash
+xrpc searchEditions '{"author":"Nis Jakob","limit":3,"offset":0}'
+xrpc searchEditions '{"author":"Nis Jakob","limit":3,"offset":3}'
+```
+
+### Edition fields
+
+Each item always has `title`, `contributors`, `identifiers` and `createdAt`. The other fields are left out
+when the edition doesn't have them.
+
+| Field             | Description                                                                                      |
+| ----------------- | ------------------------------------------------------------------------------------------------ |
+| `title`           | The edition's title.                                                                             |
+| `subtitle`        | The edition's subtitle.                                                                          |
+| `bookEdition`     | Edition information, such as "Anniversary Edition".                                              |
+| `contributors`    | A list of `{ displayName, role, roleName, identifiers }`. See below. Can be empty.               |
+| `identifiers`     | A list of `{ issuer, value, url }`: the Hardcover edition ID, plus the ISBN-13 and ASIN if the edition has them. |
+| `createdAt`       | When the edition was added to Hardcover, as an RFC 3339 timestamp in UTC.                        |
+| `format`          | `physical`, `audio` or `ebook`.                                                                  |
+| `publishedDate`   | `YYYY-MM-DD`, `YYYY-MM` or `YYYY`.                                                               |
+| `pages`           | Page count.                                                                                      |
+| `durationSeconds` | Audiobook length, in seconds.                                                                    |
+| `language`        | A two-letter language code.                                                                      |
+| `publisher`       | `{ name, identifiers }`, where `identifiers` holds the Hardcover publisher ID.                   |
+| `series`          | `{ name, position }`. `position` is a string, such as `"1"` or `"2.5"`.                          |
+| `coverUrl`        | The URL of the cover image.                                                                      |
+
+For each contributor:
+
+- `role` is an [ONIX contributor role code](https://ns.editeur.org/onix/en/17), such as `A01` for an author or `B06` for a translator. Roles without a matching code are `Z99`.
+- `roleName` is Hardcover's own name for the role, such as `Narrator`. It is left out when the contributor has no specific role, and it is not part of the lexicon, so other catalogs won't send it.
+- `identifiers` holds the contributor's Hardcover author ID, with a `url` to their page.
+
+<Aside type="note">
+    The lexicon's `description` field is never returned.
+    A `publishedDate` of January 1st may mean only the year is known.
+</Aside>
+
+### Example response
+
+The values here are for illustration.
+
+```json
+{
+  "items": [
+    {
+      "title": "Catherine House",
+      "contributors": [
+        {
+          "displayName": "Elisabeth Thomas",
+          "role": "A01",
+          "identifiers": [
+            {
+              "issuer": "hardcover.app",
+              "value": "123456",
+              "url": "https://hardcover.app/authors/elisabeth-thomas"
+            }
+          ]
+        }
+      ],
+      "identifiers": [
+        {
+          "issuer": "hardcover.app",
+          "value": "22786591",
+          "url": "https://hardcover.app/editions/22786591"
+        },
+        { "issuer": "isbn13", "value": "9780063005181" }
+      ],
+      "createdAt": "2021-03-04T05:06:07Z",
+      "format": "physical",
+      "publishedDate": "2020-05-12",
+      "pages": 320,
+      "language": "en",
+      "publisher": {
+        "name": "Custom House",
+        "identifiers": [{ "issuer": "hardcover.app", "value": "1234" }]
+      },
+      "coverUrl": "https://assets.hardcover.app/..."
+    }
+  ],
+  "hasMore": false,
+  "total": 1
+}
+```
+
+## Errors
+
+Errors come back with a matching HTTP status code and a JSON body:
+
+```json
+{ "error": "InvalidQuery", "message": "..." }
+```
+
+| Code | `error`                  | Meaning                                                                    |
+| ---- | ------------------------ | -------------------------------------------------------------------------- |
+| 400  | `InvalidRequest`         | Malformed JSON, `limit` or `offset` out of range, or too many identifiers. |
+| 400  | `InvalidQuery`           | `searchEditions` with nothing to search for.                               |
+| 401  | `AuthenticationRequired` | The token is missing or invalid.                                           |
+| 403  | `InsufficientScope`      | The token lacks `read:catalog:search`.                                     |
+| 403  | `Forbidden`              | Access has been blocked.                                                   |
+| 429  | `RateLimitExceeded`      | You're over your plan's limit. Wait for the `Retry-After` header's number of seconds. |
+| 502  | `UpstreamFailure`        | Catalog search is temporarily unavailable. Try again.                      |
+
+```bash
+xrpc resolveEditions '{"identifiers":[]}'                                             # 400 InvalidRequest
+xrpc resolveEditions '{"identifiers":[{"issuer":"isbn13","value":"x"}],"limit":101}'  # 400 InvalidRequest
+xrpc searchEditions  '{}'                                                             # 400 InvalidQuery
+xrpc resolveEditions '{"identifiers":[{"issuer":"nope","value":"1"}]}'                # 200, no items
+```

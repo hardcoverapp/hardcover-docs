@@ -32,6 +32,7 @@
       "guides": "Guides",
       "schemas": "Schemas",
       "actions": "Actions & Scopes",
+      "atproto": "ATProto Book Lexicon",
       "patLinkBuilder": "PAT Link Builder"
     },
     "sdk": {
