@@ -1,0 +1,81 @@
+name: "Readync"
+slug: "readync"
+summary: "Syncs reading from e-readers, apps and audiobooks to Hardcover and other trackers"
+description: |
+  **Many sources in, many trackers out.**
+
+  Readync is a free Android app that keeps your trackers up to date while you read. It picks up your progress from e-readers and reading apps (KOReader, Kobo, Xteink CrossPoint, Readest and others) and from Audiobookshelf, then sends it to Hardcover in the background. It can keep StoryGraph, Goodreads, Fable, Pagebound and Seekquel up to date too.
+
+  **What it does with Hardcover**
+  - Finds the matching book and edition for what you're reading, and lets you pick when it isn't sure
+  - Updates your progress and status (Want to Read, Currently Reading, Read, Did Not Finish)
+  - Records start and finish dates for each read, so your stats and goals stay right
+  - Sends your ratings and reviews
+  - Adds highlights as quotes in your reading journal
+  - Imports your reading history from Hardcover
+  - Lets you choose whether the books and highlights it adds are private or public
+
+  **Connecting to Hardcover**
+
+  You connect with a personal API token. Readync opens Hardcover's new key page with only the permissions it needs already checked. The app talks to Hardcover directly from your phone, with no Readync server in between.
+
+  **Installing**
+
+  Readync needs Android 8.0 or later and is installed from its [GitHub releases](https://github.com/PrithirajN/Readync/releases/latest). The [setup guides](https://readync.github.io/guides) cover each e-reader and app. Its code is on GitHub under the MIT license. The official app also includes one feature that isn't in the published code, a studio that turns highlights into photos of book pages.
+
+author:
+  name: "PrithirajN"
+  github: "PrithirajN"
+
+links:
+  - label: "Website"
+    url: "https://readync.github.io"
+    type: "home"
+  - label: "GitHub"
+    url: "https://github.com/PrithirajN/Readync"
+    type: "github"
+  - label: "Download"
+    url: "https://github.com/PrithirajN/Readync/releases/latest"
+    type: "website"
+  - label: "Setup guides"
+    url: "https://readync.github.io/guides"
+    type: "docs"
+
+categories:
+  - "Mobile App"
+  - "Integration"
+
+platforms:
+  - "android"
+  - "koreader"
+  - "kobo"
+  - "audiobookshelf"
+
+features:
+  - "progress-sync"
+  - "journal"
+  - "reviews"
+  - "import"
+
+connects:
+  - "api"
+  - "pat"
+
+screenshots:
+  - src: "/showcase/readync/01-banner.webp"
+    alt: "Readync banner: Read anywhere. Every tracker keeps up. Lists Hardcover, Goodreads, StoryGraph, Fable, Pagebound and Seekquel"
+  - src: "/showcase/readync/02-library.webp"
+    alt: "Three Readync screens: the library with Middlemarch at page 299 of 880, highlights with a highlight of the day, and a yearly recap showing 5,538 pages read"
+  - src: "/showcase/readync/03-stats.webp"
+    alt: "Two Readync screens: stats with 528 pages this week and a reading timeline, and a shareable card titled My classics era with three book covers"
+
+tags:
+  - "kotlin"
+  - "goodreads"
+  - "storygraph"
+  - "open-source"
+
+dateAdded: 2026-12-21
+dateUpdated: 2026-12-21
+
+featured: false
