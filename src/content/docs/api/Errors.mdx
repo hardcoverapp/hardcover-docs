@@ -21,8 +21,10 @@ The GraphQL API will return the following response codes. The [ATProto endpoints
 | 503  | Temporarily unavailable, safe to retry                       | `{ error: "Service temporarily unavailable" }`         |
 
 ## 403 Errors
-A `403` can come with a few different `error` values depending on the cause:
+A `403` from the GraphQL API can come with a few different `error` values depending on the cause:
 - `insufficient_scope` - your token is missing a scope the query needs (also includes a `scope` field listing what's missing)
 - `unsupported_operation` - that operation isn't available to API tokens
 - `request_exceeds_capacity` - the request has more top-level fields than your Burst Limit (see [Rate Limits](/api/limits/#rate-limits)); comes back as `{ errors: ["request_exceeds_capacity"], message: "..." }` instead of a single `error`
 - anything else - a plain `{ error: "<message>" }` describing why you don't have access
+
+The ATProto endpoints use [different names](/api/atproto/#errors), such as `InsufficientScope`.
