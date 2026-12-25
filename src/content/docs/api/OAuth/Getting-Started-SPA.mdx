@@ -25,7 +25,9 @@ For this guide you only need to set the Application Type, Name, OAuth Redirect U
 
 <ImageComponent imagePath="/src/content/images/api/oauth/new_app_spa.png" description="Creating a new app, select Single-page app." />
 
+<ExcerptSource id="new-app-name">
 <ImageComponent imagePath="/src/content/images/api/oauth/new_app_name.png" description="Name the app something, this is shown to your users!" />
+</ExcerptSource>
 
 <ImageComponent imagePath="/src/content/images/api/oauth/new_app_spa_oauth.png" description="OAuth information, the redirect URI's and allowed scopes." />
 
@@ -36,9 +38,11 @@ After you click create you will be taken to the apps info page, when you are her
 
 ## Step 0: Discovery
 
+<ExcerptSource id="discovery">
 To do OAuth, the first thing you have to do is know where you have to call.
 
-For the sake of this Guide we will be hard coding the endpoints, but the info you need can be found at the <a href={URLS.OAUTH_DISCOVERY_URL} target="_blank" rel="noreferrer noopener">OAuth Discovery Endpoint</a>. You can fetch it dynamically, so the app will still work even if in the future we change the locations.
+For the sake of this guide we will be hard coding the endpoints, but the info you need can be found at the <a href={URLS.OAUTH_DISCOVERY_URL} target="_blank" rel="noreferrer noopener">OAuth Discovery Endpoint</a>. You can fetch it dynamically, so the app will still work even if in the future we change the locations.
+</ExcerptSource>
 
 <Examples section="hardcoverOauthEndpoints" />
 
@@ -46,7 +50,9 @@ For the sake of this Guide we will be hard coding the endpoints, but the info yo
 
 The first step is to generating the secrets needed for the flow.
 
+<ExcerptSource id="pkce-verifier">
 The spec asks for the `verifier` to be between 43 and 128 characters long, this is because it wants a minimum of 256 bits (32 bytes) of entropy, and when you base64url encode that you get 43 characters.
+</ExcerptSource>
 
 
 <Examples section="setupValues" />
@@ -78,9 +84,11 @@ The publicly available user information
 <Examples section="oauthWantedScope" />
 
 ##### Others
+<ExcerptSource id="authorize-others">
 `response_type` and `code_challenge_method` do not have any other options.
 For the response type "code" means that we want a code that we can exchange for the key back.
 And for the challenge method "S256" means we used SHA256 to hash the secret, so the server knows what to use when verifying.
+</ExcerptSource>
 
 
 Since this is a barebones example, so we don't have any fancy open in new tab or opening a window just for the OAuth flow then closing it, we are just redirecting the user in the same tab.
@@ -92,19 +100,25 @@ So off they go!
 
 ## Step 3: User approval
 
+<ExcerptSource id="consent-screen">
 The user has now landed on the consent screen, they are given the option to approve or deny access to your app.
+</ExcerptSource>
 
 <ImageComponent imagePath="/src/content/images/api/oauth/spa_auth_consent.png" description="OAuth consent screen, asking if the user is ok with giving 'SPA demo app' access to their public profile fields." />
 
-Once the user has consented to your app, the consent screen will not show up again for an entire year, as long as you only request the same or a subset of the consented scope, if you want a scope they have not consented to, then the user will be shown the consent screen again upon going through the flow.
+<ExcerptSource id="consent-remembered">
+Once the user has consented to your app, the consent screen will not show up again for an entire year, as long as you only request the same or a subset of the consented scope, if you want a scope they have not consented to, then they will be shown the consent screen again upon going through the flow.
+</ExcerptSource>
 
 ## Step 4: The user is back
 
 The user is redirected back to your website!
 
+<ExcerptSource id="callback-outcomes">
 There are now 2 possibilities:
 - The user has the `error` query param set. Meaning the user was either rejected your app or the sign-in has failed (in which case you will also have a `error_description`).
 - The user has the `code` param set, in that case we can continue with step 4.
+</ExcerptSource>
 
 First you want to fetch the secrets we stored earlier, we will now make use of them. And lets clean up after ourselves.
 
@@ -116,9 +130,11 @@ First lets make sure we have a verifier code stored and that state matches, if t
 
 <Examples section="checkState" />
 
+<ExcerptSource id="issuer-check">
 Hardcover sets `authorization_response_iss_parameter_supported`, so every callback names the server that issued the code (RFC 9207). Check it.
 
 If your app supports more than one provider, this is what stops a malicious one from handing you a code that you then redeem at another provider's token endpoint (a mix-up attack). State can't catch that, because the state is legitimately yours.
+</ExcerptSource>
 
 <Examples section="oauthIssuer" />
 
@@ -133,12 +149,15 @@ We only sent the hash with the user, and Hardcover is now waiting for the code t
 
 <Examples section="exchangeCode" />
 
-The response for the server has 3 items:
+<ExcerptSource id="token-response">
+The response has 3 items:
+
 | Field | Description |
 | --- | --- |
 | `access_token` | in the shape of `hc_at_xxxx`, your API Bearer token. |
 | `refresh_token` | in the shape of `hc_rt_xxxx`, the token you can use in the same token endpoint with the `refresh_token` grant type to get a new set of tokens. |
 | `expires_in` | when the access token will expire, you will still be able to use the refresh token, but the access token will no longer be valid. |
+</ExcerptSource>
 
 
 Now for storing the token `localStorage` is not the most secure option, but it will work for this demo.
@@ -149,7 +168,9 @@ For this example we wont be implementing the refresh functionality, we will only
 
 ## Step 6: Use the API
 
-That's it. You're all set. You now have an API token that you can use to make request, for example, getting the user info.
+<ExcerptSource id="use-the-api">
+That's it. You're all set. You now have an API token that you can use to make requests, for example, getting the user info.
+</ExcerptSource>
 
 <Examples section="useAPI" />
 
@@ -157,11 +178,15 @@ That's it. You're all set. You now have an API token that you can use to make re
 
 One final thing before we go, when signing out, you could technically just delete the tokens from your storage, no one else has them, so the user is now signed out.
 
+<ExcerptSource id="revoke-on-sign-out">
 However, hardcover tracks the sessions, so the user will see on their authorized apps page that your app still has an active or idle session. So it is recommended to revoke the tokens when signing out.
+</ExcerptSource>
 
 <Examples section="revokingToken" />
 
+<ExcerptSource id="revoke-either-token">
 You can use either the access token or the refresh token, it does not matter, they are revoked together.
+</ExcerptSource>
 
 
 ## Full code

@@ -8,8 +8,10 @@ import {URLS} from './src/Consts';
 import {useTranslation} from './src/lib/utils'
 import {SOCIAL_LINKS} from './src/lib/social';
 import rehypeExternalLinks from './src/plugins/rehype-external-links.mjs';
+import remarkExcerpt from './src/plugins/remark-excerpt.mjs';
 import {unified} from '@astrojs/markdown-remark';
 import {readdirSync} from 'node:fs';
+import {fileURLToPath} from 'node:url';
 import {prereleaseLabel} from './src/components/SdkExplorer/lib/releases';
 
 // The one host whose traffic is real. Everything else — preview builds, the
@@ -32,6 +34,31 @@ function sdkVersions(language) {
 }
 
 // https://astro.build/config
+// Starlight's locales, also handed to the Excerpt plugin so a translated page
+// excerpts the same locale's copy of the source when there is one.
+const LOCALES = {
+        // 'es': {
+        //     label: useTranslation('lang.label', 'es'),
+        //     lang: useTranslation('lang.code', 'es'),
+        // },
+        // 'fr': {
+        //     label: useTranslation('lang.label', 'fr'),
+        //     lang: useTranslation('lang.code', 'fr')
+        // },
+        // 'it': {
+        //     label: useTranslation('lang.label', 'it'),
+        //     lang: useTranslation('lang.code', 'it')
+        // },
+        // 'pl': {
+        //     label: useTranslation('lang.label', 'pl'),
+        //     lang: useTranslation('lang.code', 'pl')
+        // },
+        root: {
+            label: useTranslation('lang.label', 'en'),
+            lang: useTranslation('lang.code', 'en')
+        },
+    };
+
 export default defineConfig({
     favicon: './src/assets/hardcover.svg',
     integrations: [starlight({
@@ -120,28 +147,7 @@ export default defineConfig({
             },
         ],
         lastUpdated: true,
-        locales: {
-            // 'es': {
-            //     label: useTranslation('lang.label', 'es'),
-            //     lang: useTranslation('lang.code', 'es'),
-            // },
-            // 'fr': {
-            //     label: useTranslation('lang.label', 'fr'),
-            //     lang: useTranslation('lang.code', 'fr')
-            // },
-            // 'it': {
-            //     label: useTranslation('lang.label', 'it'),
-            //     lang: useTranslation('lang.code', 'it')
-            // },
-            // 'pl': {
-            //     label: useTranslation('lang.label', 'pl'),
-            //     lang: useTranslation('lang.code', 'pl')
-            // },
-            root: {
-                label: useTranslation('lang.label', 'en'),
-                lang: useTranslation('lang.code', 'en')
-            },
-        },
+        locales: LOCALES,
         logo: {
             src: './src/assets/hardcover.svg'
         },
@@ -171,25 +177,57 @@ export default defineConfig({
                         }
                     },
                     {
-                        label: useTranslation('sidebar.api.oauth', 'en'),
-                        slug: 'api/oauth',
+                        label: useTranslation('sidebar.api.faq', 'en'),
+                        slug: 'api/faq',
                         translations: {
-                            es: useTranslation('sidebar.api.oauth', 'es'),
-                            fr: useTranslation('sidebar.api.oauth', 'fr'),
-                            it: useTranslation('sidebar.api.oauth', 'it'),
-                            pl: useTranslation('sidebar.api.oauth', 'pl')
+                            es: useTranslation('sidebar.api.faq', 'es'),
+                            fr: useTranslation('sidebar.api.faq', 'fr'),
+                            it: useTranslation('sidebar.api.faq', 'it'),
+                            pl: useTranslation('sidebar.api.faq', 'pl')
                         }
                     },
                     {
-                        label: useTranslation('sidebar.api.oauthGuides', 'en'),
+                        label: useTranslation('sidebar.api.authentication', 'en'),
                         translations: {
-                            es: useTranslation('sidebar.api.oauthGuides', 'es'),
-                            fr: useTranslation('sidebar.api.oauthGuides', 'fr'),
-                            it: useTranslation('sidebar.api.oauthGuides', 'it'),
-                            pl: useTranslation('sidebar.api.oauthGuides', 'pl')
+                            es: useTranslation('sidebar.api.authentication', 'es'),
+                            fr: useTranslation('sidebar.api.authentication', 'fr'),
+                            it: useTranslation('sidebar.api.authentication', 'it'),
+                            pl: useTranslation('sidebar.api.authentication', 'pl')
                         },
                         collapsed: true,
-                        items: [{ autogenerate: {directory: 'api/OAuth'} }],
+                        items: [
+                            {
+                                label: useTranslation('sidebar.api.oauth', 'en'),
+                                slug: 'api/oauth',
+                                translations: {
+                                    es: useTranslation('sidebar.api.oauth', 'es'),
+                                    fr: useTranslation('sidebar.api.oauth', 'fr'),
+                                    it: useTranslation('sidebar.api.oauth', 'it'),
+                                    pl: useTranslation('sidebar.api.oauth', 'pl')
+                                }
+                            },
+                            {
+                                label: useTranslation('sidebar.api.oauthGuides', 'en'),
+                                translations: {
+                                    es: useTranslation('sidebar.api.oauthGuides', 'es'),
+                                    fr: useTranslation('sidebar.api.oauthGuides', 'fr'),
+                                    it: useTranslation('sidebar.api.oauthGuides', 'it'),
+                                    pl: useTranslation('sidebar.api.oauthGuides', 'pl')
+                                },
+                                collapsed: true,
+                                items: [{ autogenerate: {directory: 'api/OAuth'} }],
+                            },
+                            {
+                                label: useTranslation('sidebar.api.patLinkBuilder', 'en'),
+                                slug: 'api/pat-link-builder',
+                                translations: {
+                                    es: useTranslation('sidebar.api.patLinkBuilder', 'es'),
+                                    fr: useTranslation('sidebar.api.patLinkBuilder', 'fr'),
+                                    it: useTranslation('sidebar.api.patLinkBuilder', 'it'),
+                                    pl: useTranslation('sidebar.api.patLinkBuilder', 'pl')
+                                }
+                            }
+                        ],
                     },
                     {
                         label: useTranslation('sidebar.api.guides', 'en'),
@@ -203,39 +241,61 @@ export default defineConfig({
                         items: [{ autogenerate: {directory: 'api/guides'} }],
                     },
                     {
-                        label: useTranslation('sidebar.api.schemas', 'en'),
+                        label: useTranslation('sidebar.api.reference', 'en'),
                         translations: {
-                            es: useTranslation('sidebar.api.schemas', 'es'),
-                            fr: useTranslation('sidebar.api.schemas', 'fr'),
-                            it: useTranslation('sidebar.api.schemas', 'it'),
-                            pl: useTranslation('sidebar.api.schemas', 'pl')
+                            es: useTranslation('sidebar.api.reference', 'es'),
+                            fr: useTranslation('sidebar.api.reference', 'fr'),
+                            it: useTranslation('sidebar.api.reference', 'it'),
+                            pl: useTranslation('sidebar.api.reference', 'pl')
                         },
                         collapsed: true,
-                        items: [{ autogenerate: {directory: 'api/GraphQL/Schemas'} }],
-                    },
-                    {
-                        label: useTranslation('sidebar.api.actions', 'en'),
-                        slug: 'api/graphql/actions',
-                        translations: {
-                            es: useTranslation('sidebar.api.actions', 'es'),
-                            fr: useTranslation('sidebar.api.actions', 'fr'),
-                            it: useTranslation('sidebar.api.actions', 'it'),
-                            pl: useTranslation('sidebar.api.actions', 'pl')
-                        }
-                    },
-                    {
-                        label: useTranslation('sidebar.api.atproto', 'en'),
-                        slug: 'api/atproto',
-                    },
-                    {
-                        label: useTranslation('sidebar.api.patLinkBuilder', 'en'),
-                        slug: 'api/pat-link-builder',
-                        translations: {
-                            es: useTranslation('sidebar.api.patLinkBuilder', 'es'),
-                            fr: useTranslation('sidebar.api.patLinkBuilder', 'fr'),
-                            it: useTranslation('sidebar.api.patLinkBuilder', 'it'),
-                            pl: useTranslation('sidebar.api.patLinkBuilder', 'pl')
-                        }
+                        items: [
+                            {
+                                label: useTranslation('sidebar.api.limits', 'en'),
+                                slug: 'api/limits',
+                                translations: {
+                                    es: useTranslation('sidebar.api.limits', 'es'),
+                                    fr: useTranslation('sidebar.api.limits', 'fr'),
+                                    it: useTranslation('sidebar.api.limits', 'it'),
+                                    pl: useTranslation('sidebar.api.limits', 'pl')
+                                }
+                            },
+                            {
+                                label: useTranslation('sidebar.api.errors', 'en'),
+                                slug: 'api/errors',
+                                translations: {
+                                    es: useTranslation('sidebar.api.errors', 'es'),
+                                    fr: useTranslation('sidebar.api.errors', 'fr'),
+                                    it: useTranslation('sidebar.api.errors', 'it'),
+                                    pl: useTranslation('sidebar.api.errors', 'pl')
+                                }
+                            },
+                            {
+                                label: useTranslation('sidebar.api.actions', 'en'),
+                                slug: 'api/graphql/actions',
+                                translations: {
+                                    es: useTranslation('sidebar.api.actions', 'es'),
+                                    fr: useTranslation('sidebar.api.actions', 'fr'),
+                                    it: useTranslation('sidebar.api.actions', 'it'),
+                                    pl: useTranslation('sidebar.api.actions', 'pl')
+                                }
+                            },
+                            {
+                                label: useTranslation('sidebar.api.atproto', 'en'),
+                                slug: 'api/atproto',
+                            },
+                            {
+                                label: useTranslation('sidebar.api.schemas', 'en'),
+                                translations: {
+                                    es: useTranslation('sidebar.api.schemas', 'es'),
+                                    fr: useTranslation('sidebar.api.schemas', 'fr'),
+                                    it: useTranslation('sidebar.api.schemas', 'it'),
+                                    pl: useTranslation('sidebar.api.schemas', 'pl')
+                                },
+                                collapsed: true,
+                                items: [{ autogenerate: {directory: 'api/GraphQL/Schemas'} }],
+                            }
+                        ],
                     }
                 ]
             },
@@ -387,6 +447,11 @@ export default defineConfig({
         // working; `markdown.rehypePlugins` on its own is deprecated and, since
         // astro 7.1.x, fails the build outright.
         processor: unified({
+            // <Excerpt> shows part of another page here instead of a copy of it.
+            remarkPlugins: [[remarkExcerpt, {
+                contentDir: fileURLToPath(new URL('./src/content/docs', import.meta.url)),
+                locales: Object.keys(LOCALES).filter((locale) => locale !== 'root'),
+            }]],
             // Off-site links in prose open in a new tab; markdown has no syntax for it.
             rehypePlugins: [[rehypeExternalLinks, {site: URLS.DOCS}]],
         }),
