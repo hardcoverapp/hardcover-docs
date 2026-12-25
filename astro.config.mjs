@@ -81,20 +81,6 @@ export default defineConfig({
                     content: 'https://docs.hardcover.app/og-image.png',
                 },
             },
-            {
-                tag: 'meta',
-                attrs: {
-                    property: 'og:image:width',
-                    content: '1200',
-                },
-            },
-            {
-                tag: 'meta',
-                attrs: {
-                    property: 'og:image:height',
-                    content: '630',
-                },
-            },
             // Twitter/X card meta tags
             {
                 tag: 'meta',

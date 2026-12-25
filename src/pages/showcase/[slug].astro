@@ -14,6 +14,7 @@ import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
 import { ProjectPage } from '@/components/showcase/ProjectPage';
 import { URLS } from '@/Consts';
 import { withRenderedMarkdown } from '@/lib/markdown';
+import { buildDiscordEmbed } from '@/lib/showcase-discord';
 
 export async function getStaticPaths() {
   const showcaseEntries = await getCollection('showcase');
@@ -57,6 +58,11 @@ const canonicalUrl = `https://docs.hardcover.app/showcase/${slug}`;
             {tag: 'meta', attrs: {name: 'twitter:title', content: pageTitle}},
             {tag: 'meta', attrs: {name: 'twitter:description', content: project.summary}},
             {tag: 'meta', attrs: {name: 'twitter:image', content: ogImage}},
+            {
+                tag: 'script',
+                attrs: {id: 'discord:component-embed', type: 'application/json'},
+                content: buildDiscordEmbed(project, URLS.DOCS),
+            },
         ],
     }}
     hasSidebar={false}

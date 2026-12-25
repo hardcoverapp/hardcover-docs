@@ -11,11 +11,11 @@ export const FEED_VERSION = 1;
 const TITLE = 'Hardcover Community Showcase';
 const DESCRIPTION = 'Projects built with the Hardcover API';
 
-function absolute(path: string, site: string): string {
+export function absolute(path: string, site: string): string {
   return new URL(path, site).href;
 }
 
-function projectUrl(slug: string, site: string): string {
+export function projectUrl(slug: string, site: string): string {
   return absolute(`/showcase/${slug}`, site);
 }
 
