@@ -224,6 +224,10 @@ export default defineConfig({
                         }
                     },
                     {
+                        label: useTranslation('sidebar.api.atproto', 'en'),
+                        slug: 'api/atproto',
+                    },
+                    {
                         label: useTranslation('sidebar.api.patLinkBuilder', 'en'),
                         slug: 'api/pat-link-builder',
                         translations: {
