@@ -1,0 +1,72 @@
+---
+title: API FAQ
+description: Answers to common questions about building with the Hardcover API.
+category: guide
+layout: /src/layouts/documentation.astro
+---
+
+import {Badge} from "@astrojs/starlight/components";
+import { URLS } from "@/Consts";
+
+## How many requests can I make?
+<Excerpt src="/api/limits" region="plans" />
+
+## Why is my query rejected for using `_like` or `_regex`?
+<Excerpt src="/api/limits" section="query-limits" />
+
+## Why am I getting a 403?
+<Excerpt src="/api/errors" section="403-errors" />
+
+## Can I use the API for a commercial product?
+As mentioned on the <a href={URLS.POLICIES} target="_blank" rel="noreferrer noopener">Hardcover Policies Page</a>, we make no copyright or proprietary rights over this data, and it should be used at your own risk.
+
+If you're creating a commercial product, or making a publicly accessible website, you *may not use data owned by users*. This includes, but is not limited to:
+
+- Users libraries and stats
+- User reviews, ratings, dates read
+- Reading journal entries
+- Prompts and prompt answers
+- Lists and books on lists
+- Vibes and vibe books
+- User Goals
+- User Network and activities
+
+This data should not be accessed in the API by commerical products unless on behalf a user who has allowed their data to be accessed.
+
+Using aggregate data is allowed, if it's mentioned to be Hardcover data (ex: number of Hardcover Readers, average Hardcover rating).
+
+### Public Data Warning
+
+Images on Hardcover are uploaded by users on the internet. If you use any images from the API and those images are open to the public, make absolutely sure you have a <a href={URLS.DMCA} target="_blank" rel="noreferrer noopener">DMCA takedown policy</a> listed on your site. Without that, copyright holders may attempt to extort you with legal action (this has happened to us, and this policy protected us). If you're running a full commerical site, I'd recommend also registering a DMCA Agent.
+
+## What should I know before building on the API?
+- The API is still heavily in flux right now. Anything you build using it could break in the future.
+- We may reset tokens without notice while in beta.
+- The same ownership rights exist for this as anything on the site.
+    - You own your data.
+    - This means you can't use the API to access and use someone else's data.
+- This API is running the same as if you were using the browser. Any actions you take will be under your user.
+- <Badge text="Don't share your token! Someone could delete your account with it." variant="danger" />
+- CORS is open, so requests from a web browser will work, but make sure you store your tokens securely. Anything your page sends is visible to anyone who opens devtools (or XSS on your site). A PAT can have a long expiration window and be used to delete the account outright with the `all` scope.
+- For anything a user signs into, use [OAuth](/api/oauth): those tokens are short-lived, limited to the scopes you request and permit, and the user can easily revoke them. Never ask a user to paste a PAT into your app.
+- <Badge text="Recommendation" variant="note" /> When authoring scripts that use the API, it is recommended to include a user-agent header with a description of the script.
+- By using the API, you agree not to use to train large language models that are made publicly available or used commercially.
+
+{/* Hidden until the 2027 roadmap is known. The 2026 items below are done; replace them then.
+
+## What's coming to the API?
+The 2026 roadmap is done:
+- **OAuth for external apps** is live. See [OAuth](/api/oauth).
+- **Client-side use** is supported through OAuth, as in the [single page app guide](/api/oauth/getting-started-spa). Personal access tokens still belong on a server or in your own scripts, never in a page.
+- **What a query can see** follows the same privacy rules as the site: your own data, public data, and followers-only data from people you follow.
+- **Query depth** isn't limited today. Ask only for the fields you use.
+
+Next up is higher limits for commercial products, see [Limits](/api/limits/#rate-limits). New SDK releases are listed in the [changelog](/sdk/typescript/changelog).
+*/}
+
+## Where do I get help or report a problem?
+- **Questions:** ask in the <a href={URLS.API_DISCORD} target="_blank" rel="noreferrer noopener">#API channel</a> on Discord. Include the query, the variables, the error text, and roughly when it happened. Leave your token out.
+- **API or app bugs:** post in the <a href={URLS.BUGS_DISCORD} target="_blank" rel="noreferrer noopener">#bugs channel</a> on Discord.
+- **SDK bugs and requests:** <a href={URLS.SDK_ISSUES} target="_blank" rel="noreferrer noopener">hardcover-sdk issues</a>.
+- **Docs mistakes or gaps:** <a href={URLS.CREATE_ISSUE} target="_blank" rel="noreferrer noopener">report a problem with the docs</a>.
+- **Built something?** [Submit it to the showcase](/showcase/submit).

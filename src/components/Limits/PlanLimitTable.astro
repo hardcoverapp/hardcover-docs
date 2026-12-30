@@ -1,0 +1,29 @@
+---
+/**
+ * Each API plan's daily, burst and per-minute limits, from plan-limits.json.
+ */
+import { planLimits } from "@/data/planLimits";
+---
+
+<table>
+    <thead>
+        <tr>
+            <th scope="col">Plan</th>
+            <th scope="col">Daily Limit</th>
+            <th scope="col">Burst Limit</th>
+            <th scope="col">Per Minute Limit</th>
+            <th scope="col">Intended Use</th>
+        </tr>
+    </thead>
+    <tbody>
+        {planLimits.map((plan) => (
+            <tr>
+                <td><code>{plan.plan}</code></td>
+                <td>{plan.daily.toLocaleString("en-US")}</td>
+                <td>{plan.burst.toLocaleString("en-US")}</td>
+                <td>{plan.perMinute.toLocaleString("en-US")}</td>
+                <td>{plan.intendedUse}</td>
+            </tr>
+        ))}
+    </tbody>
+</table>

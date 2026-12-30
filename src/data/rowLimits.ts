@@ -7,3 +7,10 @@ import limits from "../../row-limits.json";
 export function rowLimit(query: string): number | null | undefined {
   return (limits as Record<string, number | null>)[query];
 }
+
+/** Every query the API lists, in name order, with its cap (null for none). */
+export function allRowLimits(): { query: string; limit: number | null }[] {
+  return Object.entries(limits as Record<string, number | null>)
+    .sort(([a], [b]) => a.localeCompare(b))
+    .map(([query, limit]) => ({ query, limit }));
+}

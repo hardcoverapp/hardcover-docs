@@ -1,0 +1,16 @@
+[
+  {
+    "plan": "Free",
+    "daily": 5000,
+    "burst": 10,
+    "perMinute": 60,
+    "intendedUse": "Personal ownership, progress sync, personal use, doing cool stuff"
+  },
+  {
+    "plan": "Supporter",
+    "daily": 50000,
+    "burst": 15,
+    "perMinute": 60,
+    "intendedUse": "Heavy data needs, always running processes, research"
+  }
+]
