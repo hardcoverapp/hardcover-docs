@@ -1,0 +1,49 @@
+name: "Favedia"
+slug: "favedia"
+summary: "Books, films, music and games in one private library, with two-way Hardcover sync (beta)"
+description: |
+  Favedia is a web app that keeps the books, films, shows, music and games you love in one private library, with stats, yearly goals, lists and a year in review across all of them.
+
+  How Favedia uses Hardcover:
+  - **Sign in with Hardcover:** connect your account and your Hardcover library comes into Favedia, including pages read and listening time
+  - **Two-way sync (beta):** changes you make in Favedia can be sent back to Hardcover. This is off by default, and nothing is written to your Hardcover account unless you turn it on
+
+  Also in Favedia:
+  - Import books from Goodreads, StoryGraph and Kobo, and highlights from Kindle
+  - Connect Trakt, Last.fm, ListenBrainz, Steam and Letterboxd for everything that isn't a book
+  - A diary of what you finished, by month and day
+  - Follow friends, with approval for followers-only profiles
+
+author:
+  name: "Hikmat Samadov"
+  github: "s3m3dov"
+
+links:
+  - label: "Website"
+    url: "https://favedia.com"
+    type: "home"
+
+categories:
+  - "Web App"
+  - "Integration"
+
+platforms:
+  - "web"
+
+features:
+  - "two-way-sync"
+  - "progress-sync"
+  - "library-sync"
+  - "import"
+
+connects:
+  - "api"
+  - "oauth"
+
+tags:
+  - "media-tracker"
+
+dateAdded: 2026-12-25
+dateUpdated: 2026-12-25
+
+featured: false
